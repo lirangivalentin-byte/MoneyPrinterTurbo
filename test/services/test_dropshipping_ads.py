@@ -21,7 +21,9 @@ class TestBuildAds(unittest.TestCase):
             self.assertEqual(build_ads.main([BEAUTY, "--out", out, "--angles", "all"]), 0)
             with open(out, encoding="utf-8") as handle:
                 lines = [line for line in handle if line.strip()]
-            self.assertEqual(len(lines), 5 * len(build_ads.AD_ANGLES))
+            with open(BEAUTY, encoding="utf-8") as handle:
+                product_count = len(json.load(handle)["products"])
+            self.assertEqual(len(lines), product_count * len(build_ads.AD_ANGLES))
 
             tasks = cli._build_batch_tasks(cli.parse_args(["--batch-file", out]))
             self.assertEqual(len(tasks), len(lines))

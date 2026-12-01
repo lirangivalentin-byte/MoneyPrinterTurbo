@@ -2,15 +2,57 @@
   "niche": "beauty",
   "market": "US",
   "store_name": "",
-  "notes": "Prices and supplier costs are starting estimates. Confirm cost and shipping time with your supplier (CJ Dropshipping, DSers or Spocket) before launching. Keep claims cosmetic: no medical, cure or FDA claims unless the supplier provides documentation.",
+  "notes": "Costs are estimates from public wholesale listings; confirm unit cost, US-warehouse stock and shipping time with the supplier (CJ Dropshipping or similar) and order a sample before ads. Keep claims cosmetic: no treat/cure/heal, no FDA/doctor/clinical claims unless the supplier provides documentation. Never use competitor brand names (e.g. Shark, DePuffi) in ads or listings.",
   "products": [
+    {
+      "id": "contrast-sculptor",
+      "role": "hero",
+      "name": "Hot & Cold Facial Sculpting Wand",
+      "short_name": "sculpting wand",
+      "price_usd": 59.99,
+      "compare_at_usd": 99.99,
+      "est_cost_usd": 14.0,
+      "est_shipping_usd": 5.0,
+      "refund_rate": 0.06,
+      "upsell": {
+        "name": "Rose quartz gua sha + travel pouch",
+        "price_usd": 19.99,
+        "est_cost_usd": 3.0,
+        "take_rate": 0.3
+      },
+      "audience": "women 25-45 who wake up puffy and follow skincare and 'depuff' content on TikTok",
+      "pain_point": "puffy morning face and under-eye bags that ice rollers only fix for a few minutes",
+      "benefits": [
+        "switches between icy cold and soothing warmth at the press of a button",
+        "depuffs and sculpts in a 5 minute routine",
+        "no freezer, no melting ice, rechargeable",
+        "the viral hot-and-cold routine for a fraction of the price of $200 devices"
+      ],
+      "how_it_works": "press for cold to depuff under the eyes and along the jaw, switch to warm to relax and boost glow",
+      "offer": "free US shipping, 30-day money-back guarantee, add the gua sha for $19.99",
+      "search_terms": [
+        "morning skincare routine",
+        "woman face massage mirror",
+        "puffy eyes closeup",
+        "gua sha face massage",
+        "glowing skin closeup"
+      ],
+      "hashtags": [
+        "#depuff",
+        "#facesculpting",
+        "#skincaretok",
+        "#morningroutine",
+        "#tiktokmademebuyit"
+      ],
+      "media": []
+    },
     {
       "id": "led-face-mask",
       "name": "LED Light Therapy Face Mask",
       "short_name": "LED mask",
-      "price_usd": 59.99,
-      "compare_at_usd": 119.99,
-      "est_cost_usd": 18.0,
+      "price_usd": 79.99,
+      "compare_at_usd": 149.99,
+      "est_cost_usd": 28.0,
       "audience": "women 22-45 who follow skincare routines and want spa-style results at home",
       "pain_point": "dull, tired-looking skin and expensive spa facials",
       "benefits": [
@@ -21,9 +63,30 @@
       ],
       "how_it_works": "put it on, pick a light mode, relax for 10 minutes",
       "offer": "free US shipping and 30-day money-back guarantee",
-      "search_terms": ["skincare routine", "woman relaxing face mask", "spa facial", "glowing skin closeup", "red light therapy"],
-      "hashtags": ["#skincare", "#ledmask", "#redlighttherapy", "#glowup", "#selfcare"],
-      "media": []
+      "search_terms": [
+        "skincare routine",
+        "woman relaxing face mask",
+        "spa facial",
+        "glowing skin closeup",
+        "red light therapy"
+      ],
+      "hashtags": [
+        "#skincare",
+        "#ledmask",
+        "#redlighttherapy",
+        "#glowup",
+        "#selfcare"
+      ],
+      "media": [],
+      "role": "second-test",
+      "est_shipping_usd": 7.0,
+      "refund_rate": 0.08,
+      "upsell": {
+        "name": "Hydrating serum",
+        "price_usd": 24.99,
+        "est_cost_usd": 4.0,
+        "take_rate": 0.25
+      }
     },
     {
       "id": "scalp-massager",
@@ -42,9 +105,23 @@
       ],
       "how_it_works": "press one button and glide it over your scalp",
       "offer": "free US shipping, buy 2 and save 15%",
-      "search_terms": ["head massage relaxing", "woman shower hair wash", "stress relief relaxing", "hair care routine", "salon head spa"],
-      "hashtags": ["#scalpmassage", "#haircare", "#selfcare", "#asmr", "#tiktokmademebuyit"],
-      "media": []
+      "search_terms": [
+        "head massage relaxing",
+        "woman shower hair wash",
+        "stress relief relaxing",
+        "hair care routine",
+        "salon head spa"
+      ],
+      "hashtags": [
+        "#scalpmassage",
+        "#haircare",
+        "#selfcare",
+        "#asmr",
+        "#tiktokmademebuyit"
+      ],
+      "media": [],
+      "role": "upsell-or-organic",
+      "est_shipping_usd": 4.0
     },
     {
       "id": "ice-roller",
@@ -63,9 +140,23 @@
       ],
       "how_it_works": "keep it in the freezer and roll it over your face every morning",
       "offer": "free US shipping, under $20",
-      "search_terms": ["morning routine bathroom", "woman face closeup mirror", "ice cubes freezer", "makeup routine", "skincare closeup"],
-      "hashtags": ["#iceroller", "#morningroutine", "#skincare", "#depuff", "#beautyhacks"],
-      "media": []
+      "search_terms": [
+        "morning routine bathroom",
+        "woman face closeup mirror",
+        "ice cubes freezer",
+        "makeup routine",
+        "skincare closeup"
+      ],
+      "hashtags": [
+        "#iceroller",
+        "#morningroutine",
+        "#skincare",
+        "#depuff",
+        "#beautyhacks"
+      ],
+      "media": [],
+      "role": "upsell-or-organic",
+      "est_shipping_usd": 4.0
     },
     {
       "id": "heatless-curls",
@@ -84,9 +175,23 @@
       ],
       "how_it_works": "wrap damp hair around the rod at night, unwrap in the morning",
       "offer": "free US shipping, bundle with silk scrunchies",
-      "search_terms": ["woman curly hair", "hair styling bedroom", "long hair flip", "night routine", "hair transformation"],
-      "hashtags": ["#heatlesscurls", "#hairtok", "#hairhack", "#curls", "#nightroutine"],
-      "media": []
+      "search_terms": [
+        "woman curly hair",
+        "hair styling bedroom",
+        "long hair flip",
+        "night routine",
+        "hair transformation"
+      ],
+      "hashtags": [
+        "#heatlesscurls",
+        "#hairtok",
+        "#hairhack",
+        "#curls",
+        "#nightroutine"
+      ],
+      "media": [],
+      "role": "upsell-or-organic",
+      "est_shipping_usd": 4.0
     },
     {
       "id": "heated-lash-curler",
@@ -105,9 +210,23 @@
       ],
       "how_it_works": "let it warm up, then gently brush it up through your lashes",
       "offer": "free US shipping, 30-day guarantee",
-      "search_terms": ["eyelashes closeup", "woman makeup mirror", "mascara application", "eye makeup closeup", "getting ready makeup"],
-      "hashtags": ["#lashes", "#makeuphacks", "#beautytok", "#eyelashcurler", "#makeup"],
-      "media": []
+      "search_terms": [
+        "eyelashes closeup",
+        "woman makeup mirror",
+        "mascara application",
+        "eye makeup closeup",
+        "getting ready makeup"
+      ],
+      "hashtags": [
+        "#lashes",
+        "#makeuphacks",
+        "#beautytok",
+        "#eyelashcurler",
+        "#makeup"
+      ],
+      "media": [],
+      "role": "upsell-or-organic",
+      "est_shipping_usd": 4.0
     }
   ]
 }

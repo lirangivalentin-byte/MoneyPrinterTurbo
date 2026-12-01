@@ -1,5 +1,31 @@
 # Dropshipping: generador de anuncios TikTok/Reels
 
+## Plan de negocio (belleza, EE. UU.)
+
+- **Producto estrella:** varita facial frío/calor (`contrast-sculptor`) a
+  $59.99 + gua sha como complemento por $19.99. Es la categoría de dispositivo
+  más vendida en el Black Friday 2026 de TikTok Shop (la marca líder la vende a
+  $150–200), lo que nos da un precio de referencia alto. Nunca se usan nombres
+  de marcas de la competencia.
+- **Segunda prueba:** mascarilla LED a $79.99 + serum. Hay más competencia y
+  más riesgo regulatorio (solo afirmaciones cosméticas).
+- **Resto del catálogo:** solo como complementos o contenido orgánico. Con
+  precios de $20–35 no aguantan un CPA de Meta de $40–60.
+- **Regla de rentabilidad:** antes de gastar en anuncios, ejecuta
+  `python dropshipping/economics.py dropshipping/catalog/beauty.json --cpa <tu CPA>`.
+  Si el CPA real supera el *BE CPA*, se pierde dinero en cada venta.
+
+### Fase de prueba de anuncios
+
+1. Pedir una muestra al proveedor y grabar clips reales (unboxing, uso, antes/después).
+2. Lanzar de 10 a 15 vídeos (todos los ángulos) en una campaña ABO, con
+   $20–30 por conjunto de anuncios y día, durante 4–5 días. Presupuesto: unos
+   $500–800.
+3. Cortar los anuncios con una tasa de enganche (3 s) inferior al 25 % o un
+   CTR inferior al 1 %. Escalar en un 20 % al día los que tengan CPA < BE CPA.
+4. Si no hay ningún anuncio con CPA < BE CPA tras unos $500, se cambia de
+   ángulo o de producto. No se insiste.
+
 Genera vídeos verticales (9:16) en inglés para vender productos en EE. UU.,
 con voz, subtítulos palabra por palabra y música, usando el pipeline de
 MoneyPrinterTurbo.
