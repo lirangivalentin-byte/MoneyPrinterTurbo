@@ -73,6 +73,36 @@ AD_ANGLES: dict[str, dict[str, str]] = {
             "is watching it happen, then say why it beats the usual way."
         ),
     },
+    # The next three angles come from competitor research (Dec 2026): the
+    # longest-running depuffing/sculpting ads in the US Meta library all use
+    # one of them.
+    "fluid": {
+        "label": "It's fluid, not fat",
+        "brief": (
+            "Contrarian hook: the puffiness or soft jawline the viewer sees in "
+            "the mirror is often fluid that settled overnight, not fat. Then "
+            "show that five minutes of cold massage moves it and the contour "
+            "looks sharper. Use 'looks' and 'appearance', never promise fat loss."
+        ),
+    },
+    "spa_math": {
+        "label": "Spa math",
+        "brief": (
+            "Open with the cost math: one sculpting facial costs about as much "
+            "as a nice dinner, a monthly habit of them costs a vacation. The "
+            "product does the same kind of routine at your mirror, five "
+            "minutes a day, for less than one visit, once."
+        ),
+    },
+    "jawline": {
+        "label": "Jawline / under-eye zone",
+        "brief": (
+            "Focus on one zone the viewer hates in photos: a soft jawline or "
+            "tired under-eyes. Hook with a direct question about it, then "
+            "describe the five-minute routine on that zone and how it looks "
+            "more defined and awake afterwards. No fat-loss or medical claims."
+        ),
+    },
     "gift": {
         "label": "Holiday gift",
         "brief": (
@@ -221,7 +251,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--angles",
-        default="problem,pov,demo",
+        default="fluid,spa_math,jawline,problem,pov",
         help=f"comma-separated angles or 'all'. Available: {', '.join(AD_ANGLES)}",
     )
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="TTS voice name")
