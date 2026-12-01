@@ -6,11 +6,12 @@
   <title>Dewy Awake</title>
   <style>
     :root {
-      --bg: #fbf7f4;
-      --ink: #2b2523;
-      --muted: #7a6d68;
-      --accent: #c98f7a;
-      --ice: #dfeaf0;
+      /* Brand palette: icy blue (cold mode) with a blush accent (warm mode). */
+      --bg: #e9f1f5;
+      --ink: #1d2a33;
+      --muted: #5b6b76;
+      --accent: #e2a99a;
+      --ice: #cfe0ea;
     }
     * { box-sizing: border-box; margin: 0; }
     html, body { overflow-x: clip; }
@@ -53,7 +54,7 @@
       aspect-ratio: 4 / 5;
       border-radius: 28px;
       overflow: hidden;
-      background: linear-gradient(160deg, var(--ice), #f3dcd3);
+      background: linear-gradient(160deg, var(--ice), var(--accent));
       will-change: transform, opacity;
     }
     .frame img {
@@ -67,7 +68,7 @@
       left: 0; right: 0; bottom: 0;
       padding: 28px 24px;
       color: #fff;
-      background: linear-gradient(transparent, rgba(30, 20, 18, 0.65));
+      background: linear-gradient(transparent, rgba(29, 42, 51, 0.65));
     }
     .caption small { letter-spacing: 0.2em; font-size: 0.7rem; opacity: 0.85; }
     .caption h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 400; }
