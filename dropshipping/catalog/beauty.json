@@ -1,0 +1,113 @@
+{
+  "niche": "beauty",
+  "market": "US",
+  "store_name": "",
+  "notes": "Prices and supplier costs are starting estimates. Confirm cost and shipping time with your supplier (CJ Dropshipping, DSers or Spocket) before launching. Keep claims cosmetic: no medical, cure or FDA claims unless the supplier provides documentation.",
+  "products": [
+    {
+      "id": "led-face-mask",
+      "name": "LED Light Therapy Face Mask",
+      "short_name": "LED mask",
+      "price_usd": 59.99,
+      "compare_at_usd": 119.99,
+      "est_cost_usd": 18.0,
+      "audience": "women 22-45 who follow skincare routines and want spa-style results at home",
+      "pain_point": "dull, tired-looking skin and expensive spa facials",
+      "benefits": [
+        "red and blue light modes in one mask",
+        "10 minute sessions while you relax",
+        "cordless and rechargeable",
+        "costs less than a single spa facial"
+      ],
+      "how_it_works": "put it on, pick a light mode, relax for 10 minutes",
+      "offer": "free US shipping and 30-day money-back guarantee",
+      "search_terms": ["skincare routine", "woman relaxing face mask", "spa facial", "glowing skin closeup", "red light therapy"],
+      "hashtags": ["#skincare", "#ledmask", "#redlighttherapy", "#glowup", "#selfcare"],
+      "media": []
+    },
+    {
+      "id": "scalp-massager",
+      "name": "Electric Scalp Massager",
+      "short_name": "scalp massager",
+      "price_usd": 34.99,
+      "compare_at_usd": 59.99,
+      "est_cost_usd": 9.5,
+      "audience": "adults who are stressed, work at a desk, or love hair care routines",
+      "pain_point": "stress, tension headaches after long days, and boring hair-wash routines",
+      "benefits": [
+        "four rotating massage heads",
+        "waterproof, use it in the shower",
+        "feels like a salon head massage",
+        "USB rechargeable"
+      ],
+      "how_it_works": "press one button and glide it over your scalp",
+      "offer": "free US shipping, buy 2 and save 15%",
+      "search_terms": ["head massage relaxing", "woman shower hair wash", "stress relief relaxing", "hair care routine", "salon head spa"],
+      "hashtags": ["#scalpmassage", "#haircare", "#selfcare", "#asmr", "#tiktokmademebuyit"],
+      "media": []
+    },
+    {
+      "id": "ice-roller",
+      "name": "Facial Ice Roller",
+      "short_name": "ice roller",
+      "price_usd": 19.99,
+      "compare_at_usd": 34.99,
+      "est_cost_usd": 4.0,
+      "audience": "anyone who wakes up puffy, from students to busy moms",
+      "pain_point": "puffy morning face and under-eye bags",
+      "benefits": [
+        "stays cold for 20+ minutes",
+        "depuffs your face in about 2 minutes",
+        "feels amazing after a late night",
+        "perfect before makeup"
+      ],
+      "how_it_works": "keep it in the freezer and roll it over your face every morning",
+      "offer": "free US shipping, under $20",
+      "search_terms": ["morning routine bathroom", "woman face closeup mirror", "ice cubes freezer", "makeup routine", "skincare closeup"],
+      "hashtags": ["#iceroller", "#morningroutine", "#skincare", "#depuff", "#beautyhacks"],
+      "media": []
+    },
+    {
+      "id": "heatless-curls",
+      "name": "Heatless Curling Rod Headband",
+      "short_name": "heatless curler",
+      "price_usd": 24.99,
+      "compare_at_usd": 39.99,
+      "est_cost_usd": 3.5,
+      "audience": "women with medium to long hair who want curls without heat damage",
+      "pain_point": "hair damage from curling irons and no time for styling in the morning",
+      "benefits": [
+        "soft satin rod you can sleep in",
+        "zero heat, zero damage",
+        "wake up with bouncy curls",
+        "works on long and medium hair"
+      ],
+      "how_it_works": "wrap damp hair around the rod at night, unwrap in the morning",
+      "offer": "free US shipping, bundle with silk scrunchies",
+      "search_terms": ["woman curly hair", "hair styling bedroom", "long hair flip", "night routine", "hair transformation"],
+      "hashtags": ["#heatlesscurls", "#hairtok", "#hairhack", "#curls", "#nightroutine"],
+      "media": []
+    },
+    {
+      "id": "heated-lash-curler",
+      "name": "Heated Eyelash Curler",
+      "short_name": "heated lash curler",
+      "price_usd": 22.99,
+      "compare_at_usd": 39.99,
+      "est_cost_usd": 5.0,
+      "audience": "makeup lovers with straight lashes that won't hold a curl",
+      "pain_point": "lashes that drop flat an hour after curling",
+      "benefits": [
+        "curl lasts all day",
+        "heats up in seconds",
+        "no pinching like old metal curlers",
+        "USB rechargeable and travel size"
+      ],
+      "how_it_works": "let it warm up, then gently brush it up through your lashes",
+      "offer": "free US shipping, 30-day guarantee",
+      "search_terms": ["eyelashes closeup", "woman makeup mirror", "mascara application", "eye makeup closeup", "getting ready makeup"],
+      "hashtags": ["#lashes", "#makeuphacks", "#beautytok", "#eyelashcurler", "#makeup"],
+      "media": []
+    }
+  ]
+}
