@@ -84,5 +84,30 @@ class TestBuildAds(unittest.TestCase):
             self.assertEqual(build_ads.main([BEAUTY, "--out", out, "--products", "nope"]), 2)
 
 
+    def test_hook_library_builds_one_video_per_hook_for_its_product(self):
+        hooks_path = os.path.join(ROOT, "dropshipping", "hooks", "wand-hooks.json")
+        with open(hooks_path, encoding="utf-8") as handle:
+            library = json.load(handle)
+        meta_hooks = [
+            h for h in library["hooks"] if h.get("platform", "both") in ("meta", "both")
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "hooks.jsonl")
+            self.assertEqual(
+                build_ads.main(
+                    [BEAUTY, "--out", out, "--hooks", hooks_path, "--platform", "meta"]
+                ),
+                0,
+            )
+            with open(out, encoding="utf-8") as handle:
+                tasks = [json.loads(line) for line in handle if line.strip()]
+            self.assertEqual(len(tasks), len(meta_hooks))
+            self.assertTrue(all("/ hook h" in t["video_subject"] for t in tasks))
+            self.assertIn(meta_hooks[0]["hook"], tasks[0]["video_script_prompt"])
+            self.assertTrue(tasks[0]["video_script_prompt"].startswith("Hook:"))
+            validated = cli._build_batch_tasks(cli.parse_args(["--batch-file", out]))
+            self.assertEqual(len(validated), len(tasks))
+
+
 if __name__ == "__main__":
     unittest.main()

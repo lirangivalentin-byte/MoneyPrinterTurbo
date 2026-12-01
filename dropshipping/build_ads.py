@@ -131,9 +131,19 @@ def load_catalog(path: str) -> dict[str, Any]:
     return catalog
 
 
-def product_brief(product: dict[str, Any], angle: dict[str, str]) -> str:
+def product_brief(
+    product: dict[str, Any],
+    angle: dict[str, str],
+    hook: dict[str, Any] | None = None,
+) -> str:
     benefits = "; ".join(product["benefits"])
-    lines = [
+    lines = []
+    if hook:
+        lines.append(
+            "Hook: the first sentence must be exactly, word for word: "
+            f"\"{hook['hook']}\" Then continue the ad naturally from it."
+        )
+    lines += [
         f"Ad angle: {angle['label']}. {angle['brief']}",
         f"Product: {product['name']} (say it as '{product['short_name']}').",
         f"Target viewer: {product.get('audience', 'US adults')}.",
@@ -155,11 +165,13 @@ def build_task(
     voice_name: str,
     catalog_dir: str,
     manifest_dir: str,
+    hook: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     angle = AD_ANGLES[angle_key]
+    label = f"{angle['label']} / hook {hook['id']}" if hook else angle["label"]
     task: dict[str, Any] = {
-        "video_subject": f"{product['name']} - {angle['label']} ad",
-        "video_script_prompt": product_brief(product, angle),
+        "video_subject": f"{product['name']} - {label} ad",
+        "video_script_prompt": product_brief(product, angle, hook),
         "custom_system_prompt": AD_SYSTEM_PROMPT,
         "video_language": "en-US",
         "paragraph_number": 1,
@@ -207,20 +219,26 @@ def _rebase(path: str, from_dir: str, to_dir: str) -> str:
     return os.path.relpath(absolute, to_dir)
 
 
-def caption_markdown(catalog: dict[str, Any], rows: list[tuple[dict, str]]) -> str:
+def caption_markdown(
+    catalog: dict[str, Any],
+    rows: list[tuple[dict, str, dict | None]],
+) -> str:
     lines = [f"# Ad captions: {catalog.get('niche', 'products')}", ""]
     lines.append(
         "Task order matches the manifest (index 1 = first line). Paste the "
         "caption when you post the video it belongs to."
     )
     lines.append("")
-    for index, (product, angle_key) in enumerate(rows, start=1):
+    for index, (product, angle_key, hook) in enumerate(rows, start=1):
         angle = AD_ANGLES[angle_key]
         hashtags = " ".join(product.get("hashtags") or [])
         price = product.get("price_usd")
         price_text = f" Only ${price:.2f}." if price else ""
         lines.append(f"## {index}. {product['name']} - {angle['label']}")
         lines.append("")
+        if hook:
+            lines.append(f"Hook {hook['id']} ({hook.get('type', '')}): \"{hook['hook']}\"")
+            lines.append("")
         lines.append(
             f"{product['pain_point'].capitalize()}? Meet the {product['short_name']}."
             f"{price_text} {product['offer'].capitalize()}. Link in bio."
@@ -251,8 +269,24 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--angles",
-        default="fluid,spa_math,jawline,problem,pov",
-        help=f"comma-separated angles or 'all'. Available: {', '.join(AD_ANGLES)}",
+        help=(
+            "comma-separated angles or 'all' (default: fluid,spa_math,jawline,"
+            "problem,pov; with --hooks: problem). "
+            f"Available: {', '.join(AD_ANGLES)}"
+        ),
+    )
+    parser.add_argument(
+        "--hooks",
+        help=(
+            "hook library JSON (see dropshipping/hooks/). Builds one video per "
+            "hook and angle for the library's product, so tests differ only "
+            "in the hook"
+        ),
+    )
+    parser.add_argument(
+        "--platform",
+        choices=("tiktok", "meta", "both"),
+        help="with --hooks: keep hooks meant for this platform (and 'both')",
     )
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="TTS voice name")
     return parser.parse_args(argv)
@@ -262,10 +296,31 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     catalog = load_catalog(args.catalog)
 
+    hooks: list[dict[str, Any]] = []
+    hook_product = None
+    if args.hooks:
+        with open(args.hooks, encoding="utf-8") as handle:
+            library = json.load(handle)
+        hook_product = library.get("product_id")
+        hooks = [
+            h
+            for h in library.get("hooks") or []
+            if h.get("hook")
+            and (
+                not args.platform
+                or args.platform == "both"
+                or h.get("platform", "both") in (args.platform, "both")
+            )
+        ]
+        if not hooks:
+            print("hook library has no hooks for this selection", file=sys.stderr)
+            return 2
+
+    angles_arg = args.angles or ("problem" if hooks else "fluid,spa_math,jawline,problem,pov")
     angle_keys = (
         list(AD_ANGLES)
-        if args.angles.strip() == "all"
-        else [a.strip() for a in args.angles.split(",") if a.strip()]
+        if angles_arg.strip() == "all"
+        else [a.strip() for a in angles_arg.split(",") if a.strip()]
     )
     unknown = [a for a in angle_keys if a not in AD_ANGLES]
     if unknown or not angle_keys:
@@ -281,6 +336,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"unknown product ids: {', '.join(missing)}", file=sys.stderr)
             return 2
         products = [by_id[p] for p in wanted]
+    if hook_product:
+        products = [p for p in products if p["id"] == hook_product]
+        if not products:
+            print(f"hook library product {hook_product!r} is not selected", file=sys.stderr)
+            return 2
 
     catalog_dir = os.path.dirname(os.path.realpath(args.catalog))
     out_path = args.out or os.path.join(
@@ -291,7 +351,8 @@ def main(argv: list[str] | None = None) -> int:
     manifest_dir = os.path.dirname(os.path.realpath(out_path))
     os.makedirs(manifest_dir, exist_ok=True)
 
-    rows = [(p, a) for p in products for a in angle_keys]
+    hook_options: list[dict[str, Any] | None] = hooks or [None]
+    rows = [(p, a, h) for p in products for a in angle_keys for h in hook_options]
     if len(rows) > 100:
         print(
             f"{len(rows)} videos exceed cli.py's 100-task batch limit; "
@@ -301,13 +362,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     with open(out_path, "w", encoding="utf-8") as handle:
-        for product, angle_key in rows:
+        for product, angle_key, hook in rows:
             task = build_task(
                 product,
                 angle_key,
                 voice_name=args.voice,
                 catalog_dir=catalog_dir,
                 manifest_dir=manifest_dir,
+                hook=hook,
             )
             handle.write(json.dumps(task, ensure_ascii=False) + "\n")
 

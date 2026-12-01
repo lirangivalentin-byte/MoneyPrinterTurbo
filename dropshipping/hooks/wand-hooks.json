@@ -1,0 +1,28 @@
+{
+  "product_id": "contrast-sculptor",
+  "source": "Adapted from the 50-hook formula sheet (Organic Ecom bonus 2) and the hook blueprint (bonus 3). Formula numbers refer to that sheet.",
+  "rules": [
+    "Change only the hook between videos so each test measures the hook.",
+    "Cosmetic claims only: 'looks', 'feels', 'appearance'. No fat loss, cure or guaranteed results.",
+    "Never name competitor brands."
+  ],
+  "hooks": [
+    {"id": "h01", "formula": 48, "type": "problem_solution", "platform": "both", "hook": "If you're tired of waking up puffy, you have to try this."},
+    {"id": "h02", "formula": 5, "type": "curiosity", "platform": "both", "hook": "Ice roller vs. this hot and cold wand. The difference surprised me."},
+    {"id": "h03", "formula": 8, "type": "problem_solution", "platform": "tiktok", "hook": "You're depuffing your face wrong, and here's the fix."},
+    {"id": "h04", "formula": 3, "type": "curiosity", "platform": "tiktok", "hook": "The skincare tool you didn't know you needed, and now I can't skip it."},
+    {"id": "h05", "formula": 7, "type": "transformation", "platform": "both", "hook": "I can't believe how easy it is to look awake in five minutes."},
+    {"id": "h06", "formula": 38, "type": "testimonial", "platform": "tiktok", "hook": "I'm obsessed with this wand, and here's why you will be too."},
+    {"id": "h07", "formula": 10, "type": "curiosity", "platform": "both", "hook": "Don't buy another ice roller until you see this."},
+    {"id": "h08", "formula": 6, "type": "curiosity", "platform": "both", "hook": "Here's why this wand is different from every face tool you've tried."},
+    {"id": "h09", "formula": 45, "type": "problem_solution", "platform": "both", "hook": "You won't go back to frozen spoons after trying this."},
+    {"id": "h10", "formula": 27, "type": "problem_solution", "platform": "meta", "hook": "Say goodbye to puffy mornings."},
+    {"id": "h11", "formula": 19, "type": "curiosity", "platform": "meta", "hook": "A spa facial vs. five minutes with this wand. Which one is worth your money?"},
+    {"id": "h12", "formula": 1, "type": "curiosity", "platform": "both", "hook": "Three reasons this hot and cold wand replaced my ice roller."},
+    {"id": "h13", "formula": 50, "type": "value", "platform": "meta", "hook": "Here's why this wand is worth every cent."},
+    {"id": "h14", "formula": 33, "type": "shock", "platform": "tiktok", "hook": "Stop scrolling if your face looks puffy every morning."},
+    {"id": "h15", "formula": 20, "type": "social_proof", "platform": "both", "hook": "The hot and cold wand everyone's adding to their morning routine."},
+    {"id": "h16", "formula": 0, "type": "contrarian", "platform": "both", "hook": "That puffiness in the mirror? It's often fluid, not fat."},
+    {"id": "h17", "formula": 0, "type": "offer", "platform": "meta", "hook": "Try it risk-free for 30 days, and the ice roller is on us."}
+  ]
+}

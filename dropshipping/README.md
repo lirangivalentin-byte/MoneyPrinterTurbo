@@ -36,6 +36,9 @@ MoneyPrinterTurbo.
   costes estimados, beneficios, oferta, términos de búsqueda y hashtags).
 - `build_ads.py`: convierte el catálogo en un lote para `cli.py --batch-file`
   (un vídeo por producto × ángulo de anuncio) y en un archivo de captions.
+- `hooks/wand-hooks.json`: 17 hooks para la varita, adaptados de las 50 fórmulas
+  (Organic Ecom). Con `--hooks` se genera un vídeo por hook con el mismo cuerpo,
+  para medir solo el hook: `python dropshipping/build_ads.py dropshipping/catalog/beauty.json --hooks dropshipping/hooks/wand-hooks.json --platform meta`.
 - `out/`: salida generada (ignorada por git).
 
 Ángulos de anuncio: `problem` (problema/solución), `pov` (testimonio UGC),
