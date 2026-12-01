@@ -9,17 +9,11 @@
       "role": "hero",
       "name": "Hot & Cold Facial Sculpting Wand",
       "short_name": "sculpting wand",
-      "price_usd": 59.99,
-      "compare_at_usd": 99.99,
-      "est_cost_usd": 14.0,
-      "est_shipping_usd": 5.0,
+      "price_usd": 74.99,
+      "compare_at_usd": 149.99,
+      "est_cost_usd": 20.37,
+      "est_shipping_usd": 7.92,
       "refund_rate": 0.06,
-      "upsell": {
-        "name": "Rose quartz gua sha + travel pouch",
-        "price_usd": 19.99,
-        "est_cost_usd": 3.0,
-        "take_rate": 0.3
-      },
       "audience": "women 25-45 who wake up puffy and follow skincare and 'depuff' content on TikTok",
       "pain_point": "puffy morning face and under-eye bags that ice rollers only fix for a few minutes",
       "benefits": [
@@ -29,7 +23,7 @@
         "the viral hot-and-cold routine for a fraction of the price of $200 devices"
       ],
       "how_it_works": "press for cold to depuff under the eyes and along the jaw, switch to warm to relax and boost glow",
-      "offer": "free US shipping, 30-day money-back guarantee, add the gua sha for $19.99",
+      "offer": "free US shipping, 30-day money-back guarantee, free ice roller in every box",
       "search_terms": [
         "morning skincare routine",
         "woman face massage mirror",
@@ -44,7 +38,17 @@
         "#morningroutine",
         "#tiktokmademebuyit"
       ],
-      "media": []
+      "media": [],
+      "supplier": {
+        "name": "CJ Dropshipping",
+        "sku": "CJYD293097302BY",
+        "title": "Portable For Home Use Cold Facial Roller Eye Massager",
+        "unit_cost_usd": 18.57,
+        "shipping_usd": 7.92,
+        "shipping_method": "CJPacket SP Sensitive (China warehouse)",
+        "processing_days": "1-3",
+        "checked": "2026-12-01"
+      }
     },
     {
       "id": "led-face-mask",
