@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dewy Awake</title>
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --ink: #2b2523;
+      --muted: #7a6d68;
+      --accent: #c98f7a;
+      --ice: #dfeaf0;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 8vw, 6rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .hero p { margin-top: 1rem; color: var(--muted); }
+    .scroll-hint { margin-top: 3rem; font-size: 0.8rem; letter-spacing: 0.2em; color: var(--muted); }
+
+    .panel {
+      min-height: 120vh;
+      display: grid;
+      place-items: center;
+      padding: 10vh 16px;
+    }
+    /* .parallax-layer never moves: it is the ScrollTrigger anchor, so its
+       measured position is the image's real position. .depth gets the
+       parallax translate and .frame the scale and opacity; separate elements
+       keep the tweens from overwriting each other's transform. */
+    .parallax-layer { width: min(560px, 100%); }
+    .frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--ice), #f3dcd3);
+      will-change: transform, opacity;
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 24px;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(30, 20, 18, 0.65));
+    }
+    .caption small { letter-spacing: 0.2em; font-size: 0.7rem; opacity: 0.85; }
+    .caption h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 400; }
+
+    .cta {
+      min-height: 80vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .cta a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 16px 36px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .frame { will-change: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>Wake up dewy,<br>not puffy.</h1>
+      <p>The hot &amp; cold sculpting wand. Five minutes every morning.</p>
+      <p class="scroll-hint">SCROLL</p>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="parallax-layer">
+      <div class="depth">
+      <figure class="frame">
+        <img src="https://picsum.photos/seed/dewy-ice/900/1125" alt="Placeholder: the wand in icy cold mode" loading="lazy" onerror="this.remove()">
+        <figcaption class="caption"><small>01 · ICY COLD</small><h2>Depuff in minutes</h2></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="parallax-layer">
+      <div class="depth">
+      <figure class="frame">
+        <img src="https://picsum.photos/seed/dewy-warm/900/1125" alt="Placeholder: the wand in warm mode" loading="lazy" onerror="this.remove()">
+        <figcaption class="caption"><small>02 · SOOTHING WARM</small><h2>Relax and glow</h2></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="parallax-layer">
+      <div class="depth">
+      <figure class="frame">
+        <img src="https://picsum.photos/seed/dewy-ritual/900/1125" alt="Placeholder: morning skincare ritual" loading="lazy" onerror="this.remove()">
+        <figcaption class="caption"><small>03 · THE RITUAL</small><h2>Five minutes. Every morning.</h2></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Free rose quartz gua sha with every wand.</h2>
+      <a href="#">Shop the wand — $59.99</a>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll(".panel").forEach((panel) => {
+      const layer = panel.querySelector(".parallax-layer");
+      const depth = panel.querySelector(".depth");
+      const frame = panel.querySelector(".frame");
+
+      if (reduceMotion) {
+        gsap.set(frame, { scale: 1, opacity: 1 });
+        return;
+      }
+
+      // Scale 0.7 -> 1.2 and opacity 0 -> 1 over 600px of scroll, starting
+      // when the image's top enters the bottom of the viewport.
+      gsap.fromTo(
+        frame,
+        { scale: 0.7, opacity: 0 },
+        {
+          scale: 1.2,
+          opacity: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: layer,
+            start: "top bottom",
+            end: "+=600",
+            scrub: true,
+          },
+        }
+      );
+
+      // Parallax: while the layer crosses the viewport the page scrolls
+      // (viewport height + layer height). Moving the layer down by 20% of that
+      // distance makes it travel 20% slower than the scroll. The offset is
+      // centred (-10% to +10%) so the image sits in place mid-screen.
+      const travel = () => (window.innerHeight + layer.offsetHeight) * 0.2;
+      gsap.fromTo(
+        depth,
+        { y: () => -travel() / 2 },
+        {
+          y: () => travel() / 2,
+          ease: "none",
+          scrollTrigger: {
+            trigger: layer,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+  </script>
+</body>
+</html>
