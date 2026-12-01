@@ -1,0 +1,84 @@
+{% comment %}
+  Section contract.
+  Scroll parallax gallery: each image panel scales and fades in as the visitor
+  scrolls and moves slower than the page (GSAP + ScrollTrigger, loaded only by
+  this section). Panels are merchant-managed parallax image blocks.
+  @example
+  <!-- Theme editor: Add section > Scroll parallax, then add or reorder Parallax image blocks -->
+{% endcomment %}
+
+{% liquid
+  assign width = section.settings.image_width
+%}
+
+{{ 'scroll-parallax.css' | asset_url | stylesheet_tag }}
+
+<scroll-parallax
+  class="scroll-parallax"
+  style="--scroll-parallax-width: {{ width }}px; {% if section.settings.background_color != blank %}--scroll-parallax-bg: {{ section.settings.background_color }};{% endif %}"
+>
+  {% content_for 'blocks' %}
+</scroll-parallax>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="{{ 'scroll-parallax.js' | asset_url }}" defer></script>
+
+
+{% schema %}
+{
+  "name": "t:names.scroll_parallax",
+  "class": "section-wrapper",
+  "blocks": [
+    {
+      "type": "_parallax-panel"
+    }
+  ],
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.scroll_parallax_motion"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "t:settings.parallax_image_width",
+      "min": 320,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#e9f1f5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.scroll_parallax",
+      "blocks": {
+        "panel_cold": {
+          "type": "_parallax-panel",
+          "settings": { "heading": "Depuff in minutes" }
+        },
+        "panel_warm": {
+          "type": "_parallax-panel",
+          "settings": { "heading": "Relax and glow" }
+        },
+        "panel_ritual": {
+          "type": "_parallax-panel",
+          "settings": { "heading": "Five minutes. Every morning." }
+        }
+      },
+      "block_order": ["panel_cold", "panel_warm", "panel_ritual"]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+.scroll-parallax {
+  display: block;
+  overflow-x: clip;
+  background: var(--scroll-parallax-bg, transparent);
+}
+.parallax-panel {
+  display: grid;
+  place-items: center;
+  min-block-size: 110vh;
+  padding-block: 10vh;
+  padding-inline: var(--padding-lg, 16px);
+}
+
+.parallax-panel__anchor {
+  inline-size: min(var(--scroll-parallax-width, 560px), 100%);
+}
+
+.parallax-panel__frame {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--scroll-parallax-frame-bg, rgb(var(--color-foreground-rgb) / var(--opacity-10, 0.1)));
+  will-change: transform, opacity;
+}
+
+.parallax-panel__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.parallax-panel__caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 28px 24px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.55));
+}
+
+.parallax-panel .parallax-panel__heading {
+  margin: 0;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-panel__frame {
+    will-change: auto;
+  }
+}
