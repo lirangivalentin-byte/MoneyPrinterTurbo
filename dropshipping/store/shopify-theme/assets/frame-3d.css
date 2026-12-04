@@ -1,0 +1,76 @@
+.frame-3d-section {
+  padding-block: clamp(40px, 7vw, 96px);
+  padding-inline: 20px;
+  background: var(--frame-3d-bg, #f4f0ea);
+  color: var(--frame-3d-fg, #1d1b22);
+  overflow: hidden;
+}
+.frame-3d-section__inner {
+  max-width: 1100px;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .frame-3d-section__inner { grid-template-columns: 0.9fr 1.1fr; }
+}
+.frame-3d-section__heading { margin: 0 0 14px; text-wrap: balance; color: inherit; }
+.frame-3d-section__text { margin: 0 0 24px; opacity: 0.8; max-width: 460px; }
+.frame-3d-section__hint { font-size: 0.85em; opacity: 0.6; margin: 16px 0 0; }
+frame-3d { display: block; position: relative; }
+.frame-3d__stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 28px;
+  outline: none;
+}
+.frame-3d__stage:focus-visible { box-shadow: 0 0 0 3px rgb(167 139 250 / 0.8); }
+frame-3d.is-dragging .frame-3d__stage { cursor: grabbing; }
+.frame-3d__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.frame-3d__fallback {
+  position: absolute;
+  inset: 8% 12%;
+  width: 76%;
+  height: 84%;
+  object-fit: contain;
+  transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+frame-3d.is-ready .frame-3d__canvas { opacity: 1; }
+frame-3d.is-ready .frame-3d__fallback { opacity: 0; pointer-events: none; }
+.frame-3d__views {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.frame-3d__views button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgb(29 27 34 / 0.2);
+  background: rgb(255 255 255 / 0.6);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.frame-3d__views button[aria-pressed="true"] { background: #1d1b22; color: #fff; border-color: #1d1b22; }
+.frame-3d__views button:active { transform: scale(0.97); }
+frame-3d:not(.is-ready) .frame-3d__views { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .frame-3d__canvas, .frame-3d__fallback, .frame-3d__views button { transition: none; }
+  .frame-3d__views button:active { transform: none; }
+}

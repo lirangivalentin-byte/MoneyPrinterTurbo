@@ -1,0 +1,88 @@
+{% comment %}
+  Section contract.
+  Interactive 3D model of the acrylic video frame (three.js from a CDN, loaded
+  only by this section). Visitors drag to rotate or use the Front/Side/Back
+  buttons. The product image is shown as a fallback and as the screen texture.
+  @example
+  <!-- Theme editor: Add section > 3D frame viewer, pick the product -->
+{% endcomment %}
+
+{% liquid
+  assign p = section.settings.product | default: product
+  if section.settings.screen_image != blank
+    assign screen_img = section.settings.screen_image
+    assign crop = ''
+  else
+    assign screen_img = p.featured_image
+    assign crop = section.settings.crop
+  endif
+%}
+
+{{ 'frame-3d.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="frame-3d-section"
+  style="{% if section.settings.background != blank %}--frame-3d-bg: {{ section.settings.background }};{% endif %}{% if section.settings.text_color != blank %}--frame-3d-fg: {{ section.settings.text_color }};{% endif %}"
+>
+  <div class="frame-3d-section__inner">
+    <div>
+      {%- if section.settings.heading != blank -%}
+        <h2 class="frame-3d-section__heading h1">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="frame-3d-section__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and p != blank -%}
+        <a class="button" href="{{ p.url }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.hint != blank -%}
+        <p class="frame-3d-section__hint">{{ section.settings.hint | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <frame-3d
+      data-three-url="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      {% if screen_img != blank %}data-screen="{{ screen_img | image_url: width: 1400 }}"{% endif %}
+      {% if crop != blank %}data-crop="{{ crop | escape }}"{% endif %}
+    >
+      <div
+        class="frame-3d__stage"
+        data-stage
+        tabindex="0"
+        role="img"
+        aria-label="{{ section.settings.aria_label | escape }}"
+      >
+        {%- if p.featured_image != blank -%}
+          {{ p.featured_image | image_url: width: 900 | image_tag: class: 'frame-3d__fallback', loading: 'lazy', alt: '' }}
+        {%- endif -%}
+      </div>
+      <div class="frame-3d__views">
+        <button type="button" data-view="front" aria-pressed="true">Front</button>
+        <button type="button" data-view="side" aria-pressed="false">Side</button>
+        <button type="button" data-view="back" aria-pressed="false">Back</button>
+      </div>
+    </frame-3d>
+  </div>
+</div>
+
+<script type="module" src="{{ 'frame-3d.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "3D frame viewer",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See it from every angle." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Crystal-clear acrylic, a bright 7\" screen, chrome standoffs, and real buttons on the back. Drag to turn it around.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the video frame" },
+    { "type": "text", "id": "hint", "label": "Hint", "default": "Drag to rotate · Use Front / Side / Back to jump" },
+    { "type": "text", "id": "aria_label", "label": "Accessible label", "default": "Interactive 3D view of the acrylic video frame. Use the arrow keys to rotate." },
+    { "type": "image_picker", "id": "screen_image", "label": "Screen image (optional, shown full on the screen)" },
+    { "type": "text", "id": "crop", "label": "Screen crop of the product image (x0,y0,x1,y1)", "default": "0.281,0.182,0.723,0.755" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f0ea" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1d1b22" }
+  ],
+  "presets": [{ "name": "3D frame viewer" }]
+}
+{% endschema %}
