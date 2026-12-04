@@ -1,21 +1,14 @@
 /**
  * <frame-3d>: an interactive 3D model of the acrylic video frame, built from
  * primitives with three.js (loaded on demand from a CDN as an ES module).
- *
- * Dimensions are real millimetres from the product photos and spec sheet:
- * 157 x 222 x 24 mm acrylic block, 116 x 179 mm white mat, 88 x 154 mm screen,
- * four chrome standoffs, and on the back two speaker grilles, three buttons and
- * a USB-C port.
- *
- * Interaction: drag (mouse or touch) to rotate, arrow keys when focused,
- * Front / Side / Back buttons to snap, slow auto-rotation when idle.
- * Visitors who prefer reduced motion get no auto-rotation. If WebGL or the
- * module fails to load, the fallback <img> inside the element stays visible.
- *
- * Attributes:
- *   data-three-url   URL of three.module.js
- *   data-screen      URL of the image shown on the screen
- *   data-crop        "x0,y0,x1,y1" fractions of that image to show (optional)
+ * Real dimensions in mm: 157 x 222 x 24 acrylic block, 116 x 179 white mat,
+ * 88 x 154 screen, four chrome standoffs; back with speaker grilles, three
+ * buttons and a USB-C port.
+ * Free 360-degree rotation in any direction: drag (mouse/touch, trackball
+ * style, with inertia), arrow keys when focused, Front/Side/Back to snap, slow
+ * auto-rotation when idle (off for reduced motion). If WebGL or the module
+ * fails, the fallback <img> stays visible.
+ * Attributes: data-three-url, data-screen (image URL), data-crop "x0,y0,x1,y1".
  */
 if (!customElements.get('frame-3d')) {
   const W = 157, H = 222, D = 24, R = 14;
@@ -32,7 +25,7 @@ if (!customElements.get('frame-3d')) {
       try {
         THREE = await import(this.dataset.threeUrl);
       } catch (e) {
-        return; // keep the fallback image
+        return;
       }
       const probe = document.createElement('canvas');
       if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
@@ -60,15 +53,10 @@ if (!customElements.get('frame-3d')) {
       const camera = new THREE.PerspectiveCamera(30, 1, 10, 4000);
       camera.position.set(0, 0, 640);
 
-      // Soft studio environment for the chrome and the acrylic reflections.
       const pmrem = new THREE.PMREMGenerator(renderer);
       const room = new THREE.Scene();
-      const roomBox = new THREE.Mesh(
-        new THREE.BoxGeometry(2000, 2000, 2000),
-        new THREE.MeshBasicMaterial({ color: 0x8a8a8a, side: THREE.BackSide })
-      );
-      room.add(roomBox);
-      const panel = (w, h, x, y, z, ry, c = 0xffffff) => {
+      room.add(new THREE.Mesh(new THREE.BoxGeometry(2000, 2000, 2000), new THREE.MeshBasicMaterial({ color: 0x8a8a8a, side: THREE.BackSide })));
+      const panel = (w, h, x, y, z, ry, c) => {
         const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
         m.position.set(x, y, z);
         m.rotation.y = ry;
@@ -107,7 +95,7 @@ if (!customElements.get('frame-3d')) {
         depth: D - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 10,
       });
       acrylicGeo.translate(0, 0, -(D - bevel * 2) / 2);
-      // Clear acrylic: a thin transparent shell plus bright edges, which reads
+      // Clear acrylic: a thin transparent shell plus light edges, which reads
       // as glass on every GPU (transmission is unreliable on mobile).
       const acrylic = new THREE.Mesh(acrylicGeo, new THREE.MeshPhysicalMaterial({
         color: 0xf2fbfc, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.2,
@@ -127,7 +115,7 @@ if (!customElements.get('frame-3d')) {
       const housing = new THREE.Mesh(new THREE.BoxGeometry(110, 160, 7), new THREE.MeshStandardMaterial({ color: 0xeeeeec, roughness: 0.5 }));
       housing.position.z = -2.5;
 
-      // Screen with the product image (cropped to the screen area).
+      // Screen, showing the product photo cropped to the screen area.
       const screenMat = new THREE.MeshBasicMaterial({ color: 0x111111, toneMapped: false });
       const screen = new THREE.Mesh(new THREE.PlaneGeometry(88, 154), screenMat);
       screen.position.z = 6.05;
@@ -191,40 +179,23 @@ if (!customElements.get('frame-3d')) {
 
       frame.add(mat, housing, screen, dots, buttons, acrylic, edges);
 
-      // Soft contact shadow under the frame.
-      const shadowTex = (() => {
-        const c = document.createElement('canvas');
-        c.width = c.height = 128;
-        const g = c.getContext('2d');
-        const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-        grd.addColorStop(0, 'rgba(0,0,0,0.35)');
-        grd.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = grd;
-        g.fillRect(0, 0, 128, 128);
-        return new THREE.CanvasTexture(c);
-      })();
-      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(260, 70), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
-      shadow.rotation.x = -Math.PI / 2;
-      shadow.position.y = -H / 2 - 14;
-      scene.add(shadow);
-
-      // Rotation state.
-      let rotY = -0.55, rotX = 0.08, velY = 0, target = null, dragging = false, lastX = 0, lastY = 0;
-      let idleSince = performance.now();
-      const introStart = performance.now();
-      frame.rotation.set(rotX, rotY, 0);
-
-      const setTarget = (y) => {
-        // Rotate the short way to the requested face.
-        const twoPi = Math.PI * 2;
-        let t = y + Math.round((rotY - y) / twoPi) * twoPi;
-        target = t;
-        velY = 0;
-        idleSince = performance.now();
+      // Free 360-degree rotation (trackball style) with inertia.
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.08, -0.55, 0));
+      const axisX = new THREE.Vector3(1, 0, 0), axisY = new THREE.Vector3(0, 1, 0);
+      const tmp = new THREE.Quaternion();
+      const rotateBy = (ax, ay) => {
+        tmp.setFromAxisAngle(axisY, ay); q.premultiply(tmp);
+        tmp.setFromAxisAngle(axisX, ax); q.premultiply(tmp);
       };
+      let velX = 0, velY = 0, targetQ = null, dragging = false, lastX = 0, lastY = 0;
+      let idleSince = performance.now();
+      const viewQ = (y) => new THREE.Quaternion().setFromEuler(new THREE.Euler(0.06, y, 0));
+      const setTarget = (tq) => { targetQ = tq; velX = velY = 0; idleSince = performance.now(); };
+      if (!reduce) setTarget(viewQ(0));
+      frame.quaternion.copy(q);
 
       const onDown = (e) => {
-        dragging = true; target = null; velY = 0;
+        dragging = true; targetQ = null; velX = velY = 0;
         lastX = e.clientX; lastY = e.clientY;
         stage.setPointerCapture?.(e.pointerId);
         this.classList.add('is-dragging');
@@ -233,9 +204,8 @@ if (!customElements.get('frame-3d')) {
         if (!dragging) return;
         const dx = e.clientX - lastX, dy = e.clientY - lastY;
         lastX = e.clientX; lastY = e.clientY;
-        velY = dx * 0.012;
-        rotY += velY;
-        rotX = Math.max(-0.45, Math.min(0.45, rotX + dy * 0.006));
+        velY = dx * 0.011; velX = dy * 0.011;
+        rotateBy(velX, velY);
         idleSince = performance.now();
       };
       const onUp = () => {
@@ -243,9 +213,15 @@ if (!customElements.get('frame-3d')) {
         this.classList.remove('is-dragging');
         idleSince = performance.now();
       };
+      const step = Math.PI / 4;
       const onKey = (e) => {
-        if (e.key === 'ArrowLeft') { setTarget(rotY - Math.PI / 4); e.preventDefault(); }
-        if (e.key === 'ArrowRight') { setTarget(rotY + Math.PI / 4); e.preventDefault(); }
+        const turn = { ArrowLeft: [0, -step], ArrowRight: [0, step], ArrowUp: [-step, 0], ArrowDown: [step, 0] }[e.key];
+        if (!turn) return;
+        e.preventDefault();
+        const t = (targetQ || q).clone();
+        tmp.setFromAxisAngle(axisY, turn[1]); t.premultiply(tmp);
+        tmp.setFromAxisAngle(axisX, turn[0]); t.premultiply(tmp);
+        setTarget(t);
       };
       stage.addEventListener('pointerdown', onDown);
       window.addEventListener('pointermove', onMove);
@@ -255,7 +231,7 @@ if (!customElements.get('frame-3d')) {
       const viewButtons = [...this.querySelectorAll('[data-view]')];
       const onView = (e) => {
         const v = e.currentTarget.dataset.view;
-        if (v in views) setTarget(views[v]);
+        if (v in views) setTarget(viewQ(views[v]));
         for (const b of viewButtons) b.setAttribute('aria-pressed', String(b === e.currentTarget));
       };
       for (const b of viewButtons) b.addEventListener('click', onView);
@@ -265,7 +241,6 @@ if (!customElements.get('frame-3d')) {
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        // Keep the whole frame in view on narrow screens.
         camera.position.z = w / h < 0.8 ? 640 / Math.max(w / h, 0.55) * 0.8 : 640;
         camera.updateProjectionMatrix();
       };
@@ -273,30 +248,27 @@ if (!customElements.get('frame-3d')) {
       ro.observe(stage);
       resize();
 
+      const tick = (now) => {
+        this.#raf = 0;
+        if (!this.#visible) return;
+        if (targetQ) {
+          q.slerp(targetQ, 0.1);
+          if (q.angleTo(targetQ) < 0.002) { q.copy(targetQ); targetQ = null; }
+        } else if (!dragging) {
+          velX *= 0.94; velY *= 0.94;
+          rotateBy(velX, velY);
+          if (!reduce && now - idleSince > 2500) rotateBy(0, 0.0045);
+        }
+        frame.quaternion.copy(q);
+        renderer.render(scene, camera);
+        if (!this.classList.contains('is-ready')) this.classList.add('is-ready');
+        this.#raf = requestAnimationFrame(tick);
+      };
       const io = new IntersectionObserver(([entry]) => {
         this.#visible = entry.isIntersecting;
         if (this.#visible && !this.#raf) this.#raf = requestAnimationFrame(tick);
       });
       io.observe(this);
-
-      const tick = (now) => {
-        this.#raf = 0;
-        if (!this.#visible) return;
-        if (target !== null) {
-          rotY += (target - rotY) * 0.12;
-          rotX += (0.06 - rotX) * 0.12;
-          if (Math.abs(target - rotY) < 0.002) { rotY = target; target = null; }
-        } else if (!dragging) {
-          velY *= 0.94;
-          rotY += velY;
-          if (!reduce && now - idleSince > 2500) rotY += 0.0045;
-          if (!reduce && now - introStart < 1400) rotY += (0 - rotY) * 0.04;
-        }
-        frame.rotation.set(rotX, rotY, 0);
-        renderer.render(scene, camera);
-        this.#raf = requestAnimationFrame(tick);
-      };
-      this.classList.add('is-ready');
 
       this.#cleanup.push(
         () => ro.disconnect(),

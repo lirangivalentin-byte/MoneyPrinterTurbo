@@ -21,11 +21,11 @@
 frame-3d { display: block; position: relative; }
 .frame-3d__stage {
   position: relative;
-  width: min(100%, 560px);
+  width: min(82%, 560px);
   aspect-ratio: 4 / 5;
   margin-inline: auto;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
   border-radius: 28px;
   outline: none;
 }
