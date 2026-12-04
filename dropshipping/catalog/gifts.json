@@ -1,0 +1,33 @@
+{
+  "niche": "gifts",
+  "market": "US",
+  "store_name": "",
+  "notes": "Christmas 2026 mini-test. WiFi/app support is NOT confirmed by the supplier: never claim 'send photos from your phone' until it is. Sell the true feature: videos with sound in an acrylic frame, loaded by USB-C.",
+  "products": [
+    {
+      "id": "acrylic-video-frame",
+      "role": "hero",
+      "name": "Acrylic Video & Photo Frame with Sound",
+      "short_name": "video frame",
+      "price_usd": 89.99,
+      "compare_at_usd": 149.99,
+      "est_cost_usd": 42.95,
+      "est_shipping_usd": 0,
+      "refund_rate": 0.06,
+      "supplier": {"name": "CJ Dropshipping", "sku": "CJJT216315001AZ", "warehouse": "US", "shipping_method": "USPS US to US #2 (free)", "processing_days": "1-3", "delivery_days": "3-5", "inventory": 99, "checked": "2026-12-04"},
+      "audience": "adults 28-55 in the US buying a Christmas gift for their parents or grandparents",
+      "pain_point": "finding a Christmas gift for grandparents that actually means something",
+      "benefits": [
+        "plays family videos with real sound, not just photos",
+        "crystal-clear acrylic frame that looks like a keepsake",
+        "7 inch HD screen, plays photos and videos in a loop",
+        "ships from the US and arrives before Christmas"
+      ],
+      "how_it_works": "copy your favorite family videos and photos onto it with the USB-C cable, then wrap it",
+      "offer": "free US shipping, arrives before Christmas, 30-day money-back guarantee",
+      "search_terms": ["grandmother opening christmas gift", "family christmas living room", "grandparents emotional", "kids saying merry christmas", "christmas gift wrapping"],
+      "hashtags": ["#christmasgift", "#giftideas", "#grandma", "#giftsforparents", "#tiktokmademebuyit"],
+      "media": []
+    }
+  ]
+}
