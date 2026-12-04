@@ -12,3 +12,19 @@ Copia versionada de los archivos instalados en el tema de Shopify:
 También se añadieron al tema las etiquetas del editor en
 `locales/en.default.schema.json` (`names.scroll_parallax`, `names.parallax_panel`,
 `settings.parallax_image_width`, `info.scroll_parallax_motion`).
+
+## Página de ventas (secciones `sp-*`)
+
+Secciones editables al estilo de PagePilot, usadas por la plantilla
+`templates/product.frame.json` (asignada al marco de vídeo):
+
+- `sp-urgency`: barra de urgencia ("Order by Dec 16 for Christmas delivery").
+- `sp-badges`: sellos de confianza (envío, entrega, sonido, garantía).
+- `sp-feature`: imagen y texto; si no eliges imagen, usa la foto n.º X del producto.
+- `sp-steps`: "cómo funciona" en 3 pasos.
+- `sp-compare`: tabla comparativa.
+- `sp-faq`: preguntas frecuentes desplegables (`<details>`).
+- `sp-guarantee`: garantía con botón de compra.
+
+Estilos compartidos en `assets/sales-page.css`. Sin reseñas inventadas: las
+reseñas reales llegarán con una app como Judge.me tras las primeras ventas.

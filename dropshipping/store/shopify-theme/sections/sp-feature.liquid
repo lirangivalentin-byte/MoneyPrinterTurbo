@@ -1,0 +1,41 @@
+{% comment %}
+  Section contract.
+  Sales page: emotional image + text block. Falls back to a product image on product pages.
+{% endcomment %}
+{% liquid
+  assign img = section.settings.image
+  if img == blank and product
+    assign index = section.settings.product_image | minus: 1
+    assign img = product.images[index]
+  endif
+%}
+{{ 'sales-page.css' | asset_url | stylesheet_tag }}
+<div class="sp sp-feature{% if section.settings.image_right %} sp-feature--image-right{% endif %}" style="{% if section.settings.background != blank %}--sp-bg: {{ section.settings.background }};{% endif %}">
+  <div class="sp__inner sp-feature__grid">
+    <div class="sp-feature__media">
+      {%- if img != blank -%}
+        {{ img | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 750px) 550px, 100vw', loading: 'lazy' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <div class="sp-feature__text">
+      <h2 class="sp__heading h2">{{ section.settings.heading | escape }}</h2>
+      <div class="sp-feature__body">{{ section.settings.text }}</div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SP Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "product_image", "label": "If no image: use product image #", "min": 1, "max": 10, "step": 1, "default": 1 },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The gift that made grandma cry." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Load the videos you love and watch them come to life, with real sound.</p>" },
+    { "type": "color", "id": "background", "label": "Background" }
+  ],
+  "presets": [{ "name": "SP Image with text" }]
+}
+{% endschema %}

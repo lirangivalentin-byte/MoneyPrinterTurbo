@@ -1,0 +1,18 @@
+{% comment %}
+  Section contract.
+  Sales page: full-width urgency bar (e.g. Christmas order deadline).
+{% endcomment %}
+{{ 'sales-page.css' | asset_url | stylesheet_tag }}
+<div class="sp-urgency" style="--sp-accent: {{ section.settings.accent }};">
+  <p>{{ section.settings.text | escape }}</p>
+</div>
+{% schema %}
+{
+  "name": "SP Urgency bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "🎄 Order by Dec 16 for Christmas delivery · Free US shipping" },
+    { "type": "color", "id": "accent", "label": "Background", "default": "#a4161a" }
+  ],
+  "presets": [{ "name": "SP Urgency bar" }]
+}
+{% endschema %}

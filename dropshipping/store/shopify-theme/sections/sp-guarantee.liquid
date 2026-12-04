@@ -1,0 +1,29 @@
+{% comment %}
+  Section contract.
+  Sales page: money-back guarantee box with a call-to-action button.
+{% endcomment %}
+{{ 'sales-page.css' | asset_url | stylesheet_tag }}
+<div class="sp sp-guarantee" style="--sp-accent: {{ section.settings.accent }};">
+  <div class="sp-guarantee__box">
+    <div class="sp-guarantee__icon" aria-hidden="true">{{ section.settings.icon }}</div>
+    <h2 class="sp__heading h2">{{ section.settings.heading | escape }}</h2>
+    <p class="sp-guarantee__text">{{ section.settings.text | escape }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a class="sp-button" href="{{ section.settings.button_link | default: '#MainContent' }}">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SP Guarantee",
+  "settings": [
+    { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🛡️" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Love it, or it's on us" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Try it for 30 days. If they don't love it, we'll make it right." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get yours before Christmas" },
+    { "type": "url", "id": "button_link", "label": "Button link (empty = back to top)" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#a4161a" }
+  ],
+  "presets": [{ "name": "SP Guarantee" }]
+}
+{% endschema %}

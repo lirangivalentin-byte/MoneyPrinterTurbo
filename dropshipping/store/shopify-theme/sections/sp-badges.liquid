@@ -1,0 +1,38 @@
+{% comment %}
+  Section contract.
+  Sales page: row of trust badges (icon, title, short text). Each badge is a block.
+{% endcomment %}
+{{ 'sales-page.css' | asset_url | stylesheet_tag }}
+<div class="sp sp-badges" style="padding-block: 24px;">
+  <div class="sp__inner">
+    <ul class="sp-badges__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="sp-badges__item" {{ block.shopify_attributes }}>
+          <span class="sp-badges__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+          <div>
+            <p class="sp-badges__title">{{ block.settings.title | escape }}</p>
+            {%- if block.settings.text != blank -%}<p class="sp-badges__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SP Trust badges",
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🚚" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free US shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Ships from our US warehouse" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "SP Trust badges", "blocks": [{ "type": "badge" }] }]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{% comment %}
+  Section contract.
+  Sales page: comparison table, our product vs an alternative. Each row is a block.
+{% endcomment %}
+{{ 'sales-page.css' | asset_url | stylesheet_tag }}
+<div class="sp sp-compare">
+  <div class="sp__inner">
+    <h2 class="sp__heading h2">{{ section.settings.heading | escape }}</h2>
+    <table class="sp-compare__table">
+      <thead>
+        <tr>
+          <th scope="col"><span class="visually-hidden">Feature</span></th>
+          <th scope="col" class="sp-compare__us">{{ section.settings.us_label | escape }}</th>
+          <th scope="col">{{ section.settings.them_label | escape }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row">{{ block.settings.feature | escape }}</th>
+            <td class="sp-compare__us">{% if block.settings.us %}<span class="sp-compare__yes" aria-label="Yes">✓</span>{% else %}<span class="sp-compare__no" aria-label="No">✕</span>{% endif %}</td>
+            <td>{% if block.settings.them %}<span class="sp-compare__yes" aria-label="Yes">✓</span>{% else %}<span class="sp-compare__no" aria-label="No">✕</span>{% endif %}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SP Comparison",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why it beats a regular frame" },
+    { "type": "text", "id": "us_label", "label": "Our column", "default": "Our frame" },
+    { "type": "text", "id": "them_label", "label": "Other column", "default": "Regular frame" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Plays videos with sound" },
+        { "type": "checkbox", "id": "us", "label": "Ours has it", "default": true },
+        { "type": "checkbox", "id": "them", "label": "Other has it", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SP Comparison", "blocks": [{ "type": "row" }] }]
+}
+{% endschema %}
