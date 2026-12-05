@@ -1,0 +1,133 @@
+LOOPSAKE – AD #4 – "HERE'S EVERYTHING IT DOES" (DEMO, ~25 s)
+=============================================================
+Goal: answer every doubt before the $89.99 purchase. Shows what's in the box,
+how it works, every feature, and the guarantee.
+Format: VERTICAL 9:16, 1080x1920, 22–26 seconds, a cut every 2–3 s.
+Presenter: Lumi (attach the Lumi reference) speaking English to camera.
+Attach the product reference photos (front + back) in EVERY scene with the frame.
+Lumi PRESENTS the product. She never says she bought it or tells a personal story.
+
+ONLY SHOW WHAT IS CONFIRMED: the frame + a USB-C cable in the box. No phone app,
+no Wi-Fi, no SD card, no remote control, no wall charger, no auto-rotate.
+(After the real sample arrives, update the unboxing with exactly what's inside.)
+
+--------------------------------------------------------------------
+PRODUCT BLOCK (paste into every scene that shows the frame)
+--------------------------------------------------------------------
+PRODUCT (must match the attached reference photos exactly): a 7-inch digital video frame inside a thick, crystal-clear acrylic block with four chrome standoff screws in the corners, a white mat border, and a tall portrait screen (narrow 9:16). About 6 x 9 inches. Back: white panel with two small speaker grilles, three round black buttons (on/off, play/pause, volume) and a USB-C port at the bottom. Never change its shape, proportions or colors.
+
+--------------------------------------------------------------------
+GLOBAL STYLE (paste into every scene)
+--------------------------------------------------------------------
+Vertical 9:16, bright and clean UGC review style, cozy modern living room with a softly lit Christmas tree in the background, warm natural light, realistic skin, sharp focus on the product, no text burned in.
+
+--------------------------------------------------------------------
+SCENE 1 – HOOK (0–2.5 s)
+--------------------------------------------------------------------
+Lumi holds the PRODUCT next to her face, screen playing a family video, and looks straight into the camera with a curious smile.
+
+Lumi: "Okay, here's everything this little frame does."
+On-screen text: EVERYTHING IT DOES 👇
+
+--------------------------------------------------------------------
+SCENE 2 – WHAT'S IN THE BOX (2.5–5 s)
+--------------------------------------------------------------------
+Top-down shot on a light wooden table: Lumi's hands open a clean white box and lift out the PRODUCT, then a coiled white USB-C cable, and lay both side by side.
+
+Lumi: "In the box: the frame and a USB-C cable. That's it."
+On-screen text: IN THE BOX: FRAME + USB-C CABLE
+
+--------------------------------------------------------------------
+SCENE 3 – SIZE (5–7.5 s)
+--------------------------------------------------------------------
+Lumi holds the PRODUCT next to a smartphone to show scale. The frame is clearly bigger than the phone (about 6 x 9 inches).
+
+Lumi: "It's about the size of a book. Seven-inch HD screen."
+On-screen text: 7" HD SCREEN · 6 x 9 IN
+
+--------------------------------------------------------------------
+SCENE 4 – LOAD YOUR VIDEOS (7.5–10.5 s)
+--------------------------------------------------------------------
+Over-the-shoulder shot: Lumi plugs the USB-C cable from her open laptop into the back of the PRODUCT. On the laptop she drags a few family videos and photos into the frame's folder. A small progress bar fills quickly.
+
+Lumi (voice-over): "Plug it into your computer and drag in your videos and photos."
+On-screen text: LOAD WITH USB-C · NO APP NEEDED
+
+--------------------------------------------------------------------
+SCENE 5 – PRESS PLAY + SOUND (10.5–13.5 s)
+--------------------------------------------------------------------
+Close-up of the back of the PRODUCT: Lumi's finger presses the round play button, then the volume button. Cut to the front: the screen plays a video of kids singing "Jingle Bells", and Lumi smiles as she hears it.
+
+Lumi: "Press play and it loops your videos, with real sound."
+Scene audio: kids singing "Jingle bells, jingle bells..." from the frame.
+On-screen text: 🔊 2 STEREO SPEAKERS
+
+--------------------------------------------------------------------
+SCENE 6 – PHOTOS + VIDEOS MIXED (13.5–15.5 s)
+--------------------------------------------------------------------
+Close-up of the screen: a wedding photo transitions into a birthday video with candles, then a beach photo. Natural pacing.
+
+Lumi (voice-over): "Photos and videos, all mixed together."
+On-screen text: PHOTOS + VIDEOS
+
+--------------------------------------------------------------------
+SCENE 7 – BATTERY / ANYWHERE (15.5–18 s)
+--------------------------------------------------------------------
+Lumi unplugs the cable and carries the PRODUCT, still playing, from the living room to a kitchen counter and sets it next to a coffee cup.
+
+Lumi: "Keep it plugged in all day, or take it anywhere on the battery."
+On-screen text: RECHARGEABLE BATTERY
+
+--------------------------------------------------------------------
+SCENE 8 – THE GIFT MOMENT (18–21 s)
+--------------------------------------------------------------------
+Quick cuts: the PRODUCT on a grandmother's nightstand playing a video of grandkids; a mother in her 50s holding it with happy tears; the PRODUCT on a living room shelf among old family photos.
+
+Lumi (voice-over): "It's the gift people actually keep forever."
+On-screen text: THE GIFT THEY'LL KEEP
+
+--------------------------------------------------------------------
+SCENE 9 – OFFER + GUARANTEE + CTA (21–25 s)
+--------------------------------------------------------------------
+Lumi back to camera holding the PRODUCT, points down to the bottom of the screen, confident smile.
+
+Lumi: "Free shipping in the US, thirty-day money-back guarantee. Order by December 16 for Christmas. Link below."
+On-screen text: FREE US SHIPPING · 30-DAY GUARANTEE
+Final text: 🎄 ORDER BY DEC 16 · SHOP NOW ↓
+SFX: jingle bell at the end.
+
+--------------------------------------------------------------------
+MUSIC
+--------------------------------------------------------------------
+Light, warm Christmas instrumental (soft piano + sleigh bells), ducked under the voice.
+
+====================================================================
+META / TIKTOK AD COPY
+====================================================================
+PRIMARY TEXT:
+Here's everything this little frame does 👇
+✅ Plays your videos with real sound (2 stereo speakers)
+✅ Mix photos and videos on a bright 7" HD screen
+✅ Load them in minutes with the USB-C cable, no app needed
+✅ Plug it in or run it on the rechargeable battery
+✅ Crystal-clear acrylic design that looks like a keepsake
+🚚 Free US shipping · 🛡️ 30-day money-back guarantee
+🎄 Order by Dec 16 to get it before Christmas
+
+HEADLINE:
+Everything it does, in 25 seconds
+
+CALL TO ACTION BUTTON:
+Shop now
+
+LINK:
+https://getloopsake.com/products/acrylic-video-photo-frame
+
+====================================================================
+EDITING CHECKLIST
+====================================================================
+- First frame already shows Lumi + the glowing frame (no logo intro).
+- Burned-in captions for every line (most people watch muted).
+- Cut every 2–3 s; never hold a shot longer than 3 s.
+- Keep the top 250 px and bottom 300 px clear for text and app buttons.
+- End on the product + SHOP NOW for at least 2 s.
