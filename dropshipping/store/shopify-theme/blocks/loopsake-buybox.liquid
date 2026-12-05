@@ -1,0 +1,166 @@
+{% comment %}
+  Theme block for the product details column. Two parts:
+  - "offer" (under the price): savings, Christmas cut-off countdown, delivery
+    estimate and four key benefits.
+  - "trust" (under the buy buttons): free shipping, guarantee, what's in the
+    box and secure payment icons.
+  The countdown and delivery dates are computed in the visitor's browser.
+{% endcomment %}
+
+{%- liquid
+  assign p = closest.product | default: product
+  assign v = p.selected_or_first_available_variant
+-%}
+
+{{ 'loopsake-buybox.css' | asset_url | stylesheet_tag }}
+
+{%- if block.settings.part == 'offer' -%}
+  <div class="lbx lbx--offer" {{ block.shopify_attributes }}>
+    {%- if v.compare_at_price > v.price -%}
+      {%- assign saved = v.compare_at_price | minus: v.price -%}
+      {%- assign pct = saved | times: 100 | divided_by: v.compare_at_price -%}
+      <p class="lbx__save">
+        <span class="lbx__save-pill">Save {{ saved | money_without_trailing_zeros }}</span>
+        <span>{{ pct }}% off for the holidays</span>
+      </p>
+    {%- endif -%}
+
+    {%- if block.settings.deadline != blank -%}
+      <div class="lbx__xmas" data-lbx-deadline="{{ block.settings.deadline | escape }}">
+        <p class="lbx__xmas-title">🎄 {{ block.settings.deadline_label | escape }}</p>
+        <p class="lbx__xmas-timer" data-lbx-timer aria-live="off" hidden>
+          <span><b data-d>0</b> days</span>
+          <span><b data-h>0</b> hrs</span>
+          <span><b data-m>0</b> min</span>
+        </p>
+      </div>
+    {%- endif -%}
+
+    <p class="lbx__ship" data-lbx-ship data-min="{{ block.settings.ship_min }}" data-max="{{ block.settings.ship_max }}">
+      <span aria-hidden="true">🚚</span>
+      <span>Free US shipping. <span data-lbx-ship-text>Arrives in {{ block.settings.ship_min }}–{{ block.settings.ship_max }} business days.</span></span>
+    </p>
+
+    <ul class="lbx__chips" role="list">
+      <li><span aria-hidden="true">🔊</span>Videos with real sound</li>
+      <li><span aria-hidden="true">📺</span>Bright 7" HD screen</li>
+      <li><span aria-hidden="true">🔌</span>USB-C, no app needed</li>
+      <li><span aria-hidden="true">🔋</span>Rechargeable battery</li>
+    </ul>
+  </div>
+{%- else -%}
+  <div class="lbx lbx--trust" {{ block.shopify_attributes }}>
+    <ul class="lbx__trust" role="list">
+      <li>
+        <span class="lbx__trust-icon" aria-hidden="true">🛡️</span>
+        <span><b>30-day money-back guarantee</b><br>Not in love? Send it back for a full refund.</span>
+      </li>
+      <li>
+        <span class="lbx__trust-icon" aria-hidden="true">📦</span>
+        <span><b>In the box</b><br>The frame and a USB-C cable.</span>
+      </li>
+      <li>
+        <span class="lbx__trust-icon" aria-hidden="true">🔒</span>
+        <span><b>Secure checkout</b><br>Encrypted payment through Shopify.</span>
+      </li>
+    </ul>
+    {%- if shop.enabled_payment_types.size > 0 -%}
+      <ul class="lbx__pay" role="list" aria-label="Payment methods">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  {%- if block.settings.sticky_bar and v.available -%}
+    <div class="lbx-sticky" data-lbx-sticky hidden>
+      <div class="lbx-sticky__info">
+        <span class="lbx-sticky__title">{{ p.title | escape }}</span>
+        <span class="lbx-sticky__price">
+          {{ v.price | money }}
+          {%- if v.compare_at_price > v.price -%} <s>{{ v.compare_at_price | money }}</s>{%- endif -%}
+        </span>
+      </div>
+      <button type="button" class="lbx-sticky__btn" data-lbx-sticky-btn>Add to cart</button>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+<script>
+  (() => {
+    if (window.__lbxInit) return;
+    window.__lbxInit = true;
+    const run = () => {
+      // Christmas cut-off countdown.
+      for (const box of document.querySelectorAll('[data-lbx-deadline]')) {
+        const end = new Date(box.dataset.lbxDeadline);
+        const timer = box.querySelector('[data-lbx-timer]');
+        if (isNaN(end) || !timer) continue;
+        const tick = () => {
+          const ms = end - Date.now();
+          if (ms <= 0) { box.hidden = true; return false; }
+          const m = Math.floor(ms / 60000);
+          timer.querySelector('[data-d]').textContent = Math.floor(m / 1440);
+          timer.querySelector('[data-h]').textContent = Math.floor((m % 1440) / 60);
+          timer.querySelector('[data-m]').textContent = m % 60;
+          timer.hidden = false;
+          return true;
+        };
+        if (tick()) setInterval(tick, 30000);
+      }
+      // Delivery estimate in business days.
+      const addBiz = (d, n) => {
+        const r = new Date(d);
+        while (n > 0) { r.setDate(r.getDate() + 1); const w = r.getDay(); if (w !== 0 && w !== 6) n--; }
+        return r;
+      };
+      const fmt = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      for (const el of document.querySelectorAll('[data-lbx-ship]')) {
+        const min = +el.dataset.min, max = +el.dataset.max, out = el.querySelector('[data-lbx-ship-text]');
+        if (!min || !max || !out) continue;
+        const now = new Date();
+        out.textContent = `Order today, get it ${fmt(addBiz(now, min))} – ${fmt(addBiz(now, max))}.`;
+      }
+      // Sticky add-to-cart bar on phones once the main button scrolls away.
+      const bar = document.querySelector('[data-lbx-sticky]');
+      const main = document.querySelector('product-form-component button[type="submit"], form[action*="/cart/add"] button[type="submit"]');
+      if (bar && main) {
+        bar.querySelector('[data-lbx-sticky-btn]').addEventListener('click', () => {
+          main.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          main.click();
+        });
+        new IntersectionObserver(([e]) => {
+          const below = e.boundingClientRect.top < 0;
+          bar.hidden = e.isIntersecting || !below;
+        }).observe(main);
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Loopsake buy box",
+  "settings": [
+    {
+      "type": "select",
+      "id": "part",
+      "label": "Part",
+      "options": [
+        { "value": "offer", "label": "Offer (under the price)" },
+        { "value": "trust", "label": "Trust (under the buttons)" }
+      ],
+      "default": "offer"
+    },
+    { "type": "text", "id": "deadline", "label": "Christmas cut-off (ISO date-time)", "default": "2026-12-16T23:59:00-05:00" },
+    { "type": "text", "id": "deadline_label", "label": "Cut-off label", "default": "Order by Dec 16 to get it before Christmas" },
+    { "type": "number", "id": "ship_min", "label": "Delivery min (business days)", "default": 4 },
+    { "type": "number", "id": "ship_max", "label": "Delivery max (business days)", "default": 7 },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Sticky add-to-cart bar on phones (trust part)", "default": true }
+  ],
+  "presets": [{ "name": "Loopsake buy box" }]
+}
+{% endschema %}
