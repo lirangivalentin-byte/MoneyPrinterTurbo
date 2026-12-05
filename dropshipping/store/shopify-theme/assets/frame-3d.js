@@ -8,7 +8,8 @@
  * style, with inertia), arrow keys when focused, Front/Side/Back to snap, slow
  * auto-rotation when idle (off for reduced motion). If WebGL or the module
  * fails, the fallback <img> stays visible.
- * Attributes: data-three-url, data-screen (image URL), data-crop "x0,y0,x1,y1".
+ * Attributes: data-three-url, data-screen (image URL), data-crop "x0,y0,x1,y1",
+ * data-screen-video (optional looping video shown on the screen, muted).
  */
 if (!customElements.get('frame-3d')) {
   const W = 157, H = 222, D = 24, R = 14;
@@ -121,7 +122,7 @@ if (!customElements.get('frame-3d')) {
       const screenMat = new THREE.MeshBasicMaterial({ color: 0x111111, toneMapped: false });
       const screen = new THREE.Mesh(new THREE.PlaneGeometry(88, 154), screenMat);
       screen.position.z = 6.05;
-      let defaultTex = null, userTex = null, userVideo = null, userUrl = null;
+      let defaultTex = null, defaultVideo = null, userTex = null, userVideo = null, userUrl = null;
       const showTexture = (tex) => {
         screenMat.map = tex;
         screenMat.color.set(0xffffff);
@@ -139,6 +140,29 @@ if (!customElements.get('frame-3d')) {
           tex.offset.y = (1 - tex.repeat.y) / 2;
         }
       };
+      const screenVideoUrl = this.dataset.screenVideo;
+      if (screenVideoUrl) {
+        const v = document.createElement('video');
+        v.crossOrigin = 'anonymous';
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.setAttribute('playsinline', '');
+        v.setAttribute('muted', '');
+        v.preload = 'auto';
+        v.src = screenVideoUrl;
+        v.addEventListener('loadeddata', () => {
+          const tex = new THREE.VideoTexture(v);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          fitCover(tex, v.videoWidth || 9, v.videoHeight || 16);
+          defaultTex = tex;
+          defaultVideo = v;
+          if (!userTex) showTexture(tex);
+          const sound = this.querySelector('[data-try-sound]');
+          if (sound && !userTex) sound.hidden = false;
+        }, { once: true });
+        v.play().catch(() => {});
+      }
       if (this.dataset.screen) {
         new THREE.TextureLoader().setCrossOrigin('anonymous').load(this.dataset.screen, (tex) => {
           tex.colorSpace = THREE.SRGBColorSpace;
@@ -149,6 +173,7 @@ if (!customElements.get('frame-3d')) {
             tex.repeat.set(x1 - x0, y1 - y0);
             tex.offset.set(x0, 1 - y1);
           }
+          if (defaultVideo) return;
           defaultTex = tex;
           if (!userTex) showTexture(tex);
         });
@@ -267,6 +292,7 @@ if (!customElements.get('frame-3d')) {
         if (userUrl) { URL.revokeObjectURL(userUrl); userUrl = null; }
         if (trySound) trySound.hidden = true;
       };
+      const pauseDefault = () => { if (defaultVideo) { defaultVideo.muted = true; defaultVideo.pause(); } };
       const useUserTexture = (tex, w, h) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         fitCover(tex, w, h);
@@ -280,6 +306,7 @@ if (!customElements.get('frame-3d')) {
         const file = tryInput.files && tryInput.files[0];
         if (!file) return;
         clearUser();
+        pauseDefault();
         userUrl = URL.createObjectURL(file);
         if (file.type.startsWith('video/')) {
           const v = document.createElement('video');
@@ -314,14 +341,19 @@ if (!customElements.get('frame-3d')) {
         tryInput.value = '';
       };
       const onSound = () => {
-        if (!userVideo) return;
-        userVideo.muted = false;
-        userVideo.play().catch(() => {});
+        const v = userVideo || (!userTex && defaultVideo);
+        if (!v) return;
+        v.muted = false;
+        v.play().catch(() => {});
         trySound.hidden = true;
       };
       const onReset = () => {
         clearUser();
         if (defaultTex) showTexture(defaultTex);
+        if (defaultVideo) {
+          defaultVideo.play().catch(() => {});
+          if (trySound) trySound.hidden = !defaultVideo.muted;
+        }
         tryReset.hidden = true;
         say(tryStatus?.dataset.defaultMsg);
       };
@@ -360,6 +392,8 @@ if (!customElements.get('frame-3d')) {
       const io = new IntersectionObserver(([entry]) => {
         this.#visible = entry.isIntersecting;
         if (this.#visible && !this.#raf) this.#raf = requestAnimationFrame(tick);
+        const v = userVideo || (!userTex && defaultVideo);
+        if (v) { if (this.#visible) v.play().catch(() => {}); else v.pause(); }
       });
       io.observe(this);
 
@@ -371,6 +405,7 @@ if (!customElements.get('frame-3d')) {
         () => { for (const b of viewButtons) b.removeEventListener('click', onView); },
         () => {
           clearUser();
+          pauseDefault();
           tryInput?.removeEventListener('change', onFile);
           trySound?.removeEventListener('click', onSound);
           tryReset?.removeEventListener('click', onReset);

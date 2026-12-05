@@ -44,6 +44,7 @@
       data-three-url="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
       {% if screen_img != blank %}data-screen="{{ screen_img | image_url: width: 1400 }}"{% endif %}
       {% if crop != blank %}data-crop="{{ crop | escape }}"{% endif %}
+      {% if section.settings.screen_video_url != blank %}data-screen-video="{{ section.settings.screen_video_url | escape }}"{% endif %}
     >
       <div
         class="frame-3d__stage"
@@ -107,6 +108,7 @@
     { "type": "text", "id": "try_cta", "label": "Try call to action", "default": "I want this one" },
     { "type": "text", "id": "aria_label", "label": "Accessible label", "default": "Interactive 3D view of the acrylic video frame. Use the arrow keys to rotate." },
     { "type": "image_picker", "id": "screen_image", "label": "Screen image (optional, shown full on the screen)" },
+    { "type": "text", "id": "screen_video_url", "label": "Screen video URL (optional, plays muted on the screen)", "info": "Paste the URL of an MP4 from Content > Files." },
     { "type": "text", "id": "crop", "label": "Screen crop of the product image (x0,y0,x1,y1)", "default": "0.281,0.182,0.723,0.755" },
     { "type": "color", "id": "background", "label": "Background", "default": "#f4f0ea" },
     { "type": "color", "id": "text_color", "label": "Text color", "default": "#1d1b22" }
