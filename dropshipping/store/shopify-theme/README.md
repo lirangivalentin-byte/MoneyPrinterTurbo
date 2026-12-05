@@ -18,7 +18,7 @@ También se añadieron al tema las etiquetas del editor en
 Secciones editables al estilo de PagePilot, usadas por la plantilla
 `templates/product.frame.json` (asignada al marco de vídeo):
 
-- `sp-urgency`: barra de urgencia ("Order by Dec 16 for Christmas delivery").
+- `sp-urgency`: barra de urgencia ("Order by Dec 14 for Christmas delivery").
 - `sp-badges`: sellos de confianza (envío, entrega, sonido, garantía).
 - `sp-feature`: imagen y texto; si no eliges imagen, usa la foto n.º X del producto.
 - `sp-steps`: "cómo funciona" en 3 pasos.
