@@ -209,6 +209,7 @@ if (!customElements.get('frame-story')) {
         const distW = camera.aspect < 0.9 ? (W * 2.1 / camera.aspect) / 2 / Math.tan((camera.fov * Math.PI) / 360) : 0;
         camera.position.set(0, 0, Math.max(dist, distW));
         frame.position.y = mobile ? H * 0.28 : 0;
+        if (mobile) frame.position.x = 0;
         camera.updateProjectionMatrix();
       };
       const ro = new ResizeObserver(resize);
@@ -226,8 +227,43 @@ if (!customElements.get('frame-story')) {
       };
       const q = new THREE.Quaternion().copy(data[0].q);
       const qa = new THREE.Quaternion();
-      let active = -1;
+      let active = -1, chimed = -1;
       const bar = this.querySelector('[data-fs-bar]');
+
+      // Optional sound: a soft chime when a callout appears. Off until the
+      // visitor turns it on (browsers block audio without a tap anyway).
+      const soundBtn = this.querySelector('[data-fs-sound]');
+      let audio = null, soundOn = false;
+      const chime = (k) => {
+        if (!soundOn || !audio) return;
+        const t = audio.currentTime;
+        const base = 660 * Math.pow(2, (k % 5) / 12);
+        for (const [mult, vol] of [[1, 0.09], [2, 0.03]]) {
+          const o = audio.createOscillator(), g = audio.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(base * mult, t);
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+          o.connect(g).connect(audio.destination);
+          o.start(t); o.stop(t + 0.5);
+        }
+      };
+      const onSound = () => {
+        soundOn = !soundOn;
+        if (soundOn && !audio) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audio = new AC();
+        }
+        audio?.resume?.();
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+        if (soundOn) chime(active);
+      };
+      if (soundBtn) {
+        soundBtn.hidden = false;
+        soundBtn.addEventListener('click', onSound);
+        this.#cleanup.push(() => { soundBtn.removeEventListener('click', onSound); audio?.close?.(); });
+      }
 
       const tick = () => {
         this.#raf = requestAnimationFrame(tick);
@@ -238,6 +274,12 @@ if (!customElements.get('frame-story')) {
         if (data.length > 1) qa.copy(data[i].q).slerp(data[i + 1].q, f); else qa.copy(data[0].q);
         q.copy(qa);
         frame.quaternion.copy(q);
+        // On wide screens slide the frame away from the active label.
+        if (!mobile) {
+          const side = steps[Math.round(shown)]?.dataset.side;
+          const tx = side === 'right' ? -W * 0.42 : side === 'left' ? W * 0.42 : 0;
+          frame.position.x += (tx - frame.position.x) * (reduce ? 1 : 0.08);
+        }
         renderer.render(scene, camera);
         if (!this.classList.contains('is-ready')) this.classList.add('is-ready');
 
@@ -249,6 +291,7 @@ if (!customElements.get('frame-story')) {
           if (bar) bar.style.setProperty('--fs-p', String(idx / Math.max(data.length - 1, 1)));
         }
         this.classList.toggle('is-settled', near);
+        if (near && idx !== chimed) { chimed = idx; chime(idx); }
         const step = data[idx];
         const isDims = step.anchor === 'dims';
         svg.classList.toggle('is-dims', isDims && near);

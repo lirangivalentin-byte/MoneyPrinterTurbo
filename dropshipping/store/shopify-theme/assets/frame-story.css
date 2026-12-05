@@ -139,3 +139,60 @@ frame-story.is-3d .fs__bar::after {
   .fs__lines.is-point .fs__ring { animation: none; }
   frame-story.is-3d .fs__step, .fs__lead, .fs__dot, .fs__dim, .fs__dim-text, .fs__canvas { transition: none; }
 }
+
+/* Bigger, more editorial callouts */
+.fs-section { --fs-display: "Fraunces", Georgia, "Times New Roman", serif; }
+.fs__heading { font-family: var(--fs-display); font-weight: 600; letter-spacing: -0.01em; }
+.fs__step-title {
+  font-family: var(--fs-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+.fs__step-text { font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.5; }
+.fs__step-kicker { font-size: 0.8rem; margin-bottom: 8px; }
+frame-story.is-3d .fs__step { width: min(440px, 34vw); padding: 24px 26px; border-radius: 22px; }
+frame-story.is-3d .fs__step > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+frame-story.is-3d.is-settled .fs__step.is-active > * { opacity: 1; transform: none; }
+frame-story.is-3d.is-settled .fs__step.is-active > :nth-child(2) { transition-delay: 60ms; }
+frame-story.is-3d.is-settled .fs__step.is-active > :nth-child(3) { transition-delay: 120ms; }
+frame-story.is-3d.is-settled .fs__step.is-active > :nth-child(4) { transition-delay: 180ms; }
+.fs__sound { display: none; }
+frame-story.is-3d .fs__sound:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 9px 14px;
+  border: 1px solid rgb(29 27 34 / 0.15);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(8px);
+  color: var(--fs-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fs__sound:active { transform: scale(0.96); }
+frame-story.is-3d .fs__sound[aria-pressed="true"] { background: var(--fs-ink); color: #fff; border-color: var(--fs-ink); }
+.fs__sound[aria-pressed="true"] .fs__sound-off, .fs__sound[aria-pressed="false"] .fs__sound-on { display: none; }
+@media (max-width: 749px) {
+  frame-story.is-3d .fs__step, frame-story.is-3d .fs__step[data-side] { width: auto; padding: 20px 22px; }
+  .fs__step-title { font-size: 1.65rem; }
+  .fs__step-text { font-size: 0.98rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  frame-story.is-3d .fs__step > * { transition: none; transform: none; }
+  .fs__sound { transition: none; }
+}
