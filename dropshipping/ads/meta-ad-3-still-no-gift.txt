@@ -1,0 +1,120 @@
+LOOPSAKE – AD #3 – "STILL NO GIFT? I GOT YOU"
+=============================================
+Format: VERTICAL 9:16, 1080x1920, ~15 seconds, fast cuts every 1.5–2.5 s.
+Presenter: Lumi (attach the Lumi reference image) speaking English straight to camera.
+Attach the product reference photos (front + back) in EVERY scene with the frame.
+IMPORTANT: Lumi PRESENTS the product. She never says she bought it or tells a personal story.
+
+--------------------------------------------------------------------
+PRODUCT BLOCK (paste into every scene that shows the frame)
+--------------------------------------------------------------------
+PRODUCT (must match the attached reference photos exactly): a 7-inch digital video frame inside a thick, crystal-clear acrylic block with four chrome standoff screws in the corners, a white mat border, and a tall portrait screen (narrow 9:16). About 6 x 9 inches. Back: white panel with three round black buttons and a USB-C port at the bottom. No phone app. Never change its shape, proportions or colors.
+
+--------------------------------------------------------------------
+GLOBAL STYLE (paste into every scene)
+--------------------------------------------------------------------
+Vertical 9:16, energetic UGC style, handheld camera with slight motion, cozy living room with a lit Christmas tree in the background, warm golden light, bright and colorful, realistic skin, sharp focus, no text burned in.
+
+--------------------------------------------------------------------
+SCENE 1 – HOOK / PATTERN INTERRUPT (0–2 s)
+--------------------------------------------------------------------
+Lumi (use the Lumi reference) jumps into frame from the side, very close to the camera, holding a wrapped Christmas gift box with a big red bow at face height. Wide eyes, playful "seriously?" expression, raised eyebrow. Quick push-in toward her face.
+
+Lumi says: "Still no idea what to get for Christmas?"
+SFX: record scratch at the start.
+On-screen text: STILL NO GIFT? 😩
+
+--------------------------------------------------------------------
+SCENE 2 – THE "POW" REVEAL (2–4 s)
+--------------------------------------------------------------------
+Lumi smiles, says the line, and rips the wrapping paper off in one fast motion. Paper flies toward the camera. She lifts the PRODUCT up next to her face, screen glowing, and a burst of warm light flares across the acrylic edges. Slight slow motion on the reveal.
+
+Lumi says: "I got you."
+SFX: whoosh + sparkle "ding" on the reveal.
+On-screen text: (none – let the reveal breathe)
+
+--------------------------------------------------------------------
+SCENE 3 – REASON 1: SOUND (4–6.5 s)
+--------------------------------------------------------------------
+Close-up of the PRODUCT held in Lumi's hands. The screen plays a video of two kids laughing and waving "Hi Grandma!". Lumi brings the frame close to her ear and smiles in surprise, like she can hear it.
+
+Lumi says: "It's a frame that plays videos. With sound."
+Scene audio: kids laughing "Hi Grandma!" coming from the frame.
+On-screen text: 🔊 VIDEOS WITH REAL SOUND
+
+--------------------------------------------------------------------
+SCENE 4 – REASON 2: DESIGN (6.5–8.5 s)
+--------------------------------------------------------------------
+Macro shot: Lumi slowly turns the PRODUCT in her hands. Light catches the thick crystal-clear acrylic edges and the chrome standoff screws, little glints and reflections. Christmas lights bokeh behind.
+
+Lumi says: "Crystal-clear acrylic. It looks like a keepsake, not a gadget."
+On-screen text: ✨ CRYSTAL-CLEAR DESIGN
+
+--------------------------------------------------------------------
+SCENE 5 – REASON 3: EASY (8.5–10.5 s)
+--------------------------------------------------------------------
+Top-down shot on a wooden table: a hand plugs a white USB-C cable from an open laptop into the back of the PRODUCT (white back panel, three round buttons, USB-C port). On the laptop, family video files are dragged into a folder.
+
+Lumi (voice-over): "Load your family videos in three minutes."
+SFX: soft click when the cable plugs in.
+On-screen text: ⚡ READY IN 3 MINUTES
+
+--------------------------------------------------------------------
+SCENE 6 – WHO IT'S FOR (10.5–12.5 s)
+--------------------------------------------------------------------
+Three super quick cuts (0.6 s each), each one the PRODUCT on a different nightstand or shelf playing a different family video:
+(a) a mom's bedside table with a candle, (b) a grandma's shelf with family photos, (c) a couple's living room shelf.
+
+Lumi (voice-over): "For Mom. For Grandma. For anyone who's impossible to shop for."
+On-screen text, changing with each cut: FOR MOM → FOR GRANDMA → FOR THE IMPOSSIBLE ONE 😅
+
+--------------------------------------------------------------------
+SCENE 7 – CTA / URGENCY (12.5–15 s)
+--------------------------------------------------------------------
+Lumi back to camera, holding the PRODUCT next to her face, points down toward the bottom of the screen with her free hand, confident smile, small wink at the end.
+
+Lumi says: "Order by December 16 and it's under the tree. Link below."
+SFX: jingle bell.
+On-screen text: 🎄 ORDER BY DEC 16 · FREE US SHIPPING
+Final button: SHOP NOW ↓
+
+--------------------------------------------------------------------
+MUSIC
+--------------------------------------------------------------------
+Upbeat, modern Christmas pop instrumental (sleigh bells + light beat), ~120 BPM, ducked under the voice.
+
+====================================================================
+META / TIKTOK AD COPY
+====================================================================
+PRIMARY TEXT:
+Still stuck on what to gift this Christmas? 🎁
+Meet the frame that plays your family videos with real sound.
+🔊 Videos with sound · ✨ Crystal-clear acrylic · ⚡ Ready in 3 minutes
+🚚 Free US shipping · Order by Dec 16 to get it before Christmas
+🛡️ 30-day money-back guarantee
+
+HEADLINE:
+The gift for the impossible-to-shop-for
+
+CALL TO ACTION BUTTON:
+Shop now
+
+LINK:
+https://getloopsake.com/products/acrylic-video-photo-frame
+
+====================================================================
+ALTERNATIVE HOOKS (swap only Scene 1's line to A/B test)
+====================================================================
+1. "If you still haven't bought Mom's gift… watch this."
+2. "Stop buying candles and socks this Christmas."
+3. "The Christmas gift nobody expects, and everybody cries over."
+4. "POV: you finally found a gift for the person who has everything."
+
+====================================================================
+EDITING CHECKLIST
+====================================================================
+- First frame must already show Lumi + the gift (no fade-in, no logo intro).
+- Cut every 1.5–2.5 s. Total 15 s max.
+- Captions (burned-in subtitles) for every spoken line: most people watch muted.
+- Keep the top 250 px and bottom 300 px free of faces/product for UI and text.
+- End on the product + SHOP NOW for at least 1.5 s.
