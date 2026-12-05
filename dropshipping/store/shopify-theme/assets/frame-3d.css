@@ -74,3 +74,53 @@ frame-3d:not(.is-ready) .frame-3d__views { display: none; }
   .frame-3d__canvas, .frame-3d__fallback, .frame-3d__views button { transition: none; }
   .frame-3d__views button:active { transform: none; }
 }
+
+/* Try it with your photo or video */
+.frame-3d__try {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  text-align: center;
+}
+frame-3d:not(.is-ready) .frame-3d__try { display: none; }
+.frame-3d__try-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.frame-3d__try-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #1d1b22;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.frame-3d__try-btn:hover { filter: brightness(1.15); }
+.frame-3d__try-btn:active { transform: scale(0.97); }
+.frame-3d__try-btn:focus-within { outline: 3px solid rgb(167 139 250 / 0.8); outline-offset: 3px; }
+.frame-3d__try-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.frame-3d__try-secondary {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgb(29 27 34 / 0.2);
+  background: rgb(255 255 255 / 0.7);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.frame-3d__try-secondary[hidden] { display: none; }
+.frame-3d__try-note { margin: 0; font-size: 0.85em; opacity: 0.7; max-width: 360px; }
+@media (prefers-reduced-motion: reduce) {
+  .frame-3d__try-btn { transition: none; }
+  .frame-3d__try-btn:active { transform: none; }
+}

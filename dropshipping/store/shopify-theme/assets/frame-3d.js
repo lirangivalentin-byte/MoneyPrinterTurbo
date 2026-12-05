@@ -115,10 +115,30 @@ if (!customElements.get('frame-3d')) {
       const housing = new THREE.Mesh(new THREE.BoxGeometry(110, 160, 7), new THREE.MeshStandardMaterial({ color: 0xeeeeec, roughness: 0.5 }));
       housing.position.z = -2.5;
 
-      // Screen, showing the product photo cropped to the screen area.
+      // Screen. Shows the product photo by default (cropped to the screen
+      // area) or the visitor's own photo/video from "Try it" (cover-fitted).
+      const SCREEN_ASPECT = 88 / 154;
       const screenMat = new THREE.MeshBasicMaterial({ color: 0x111111, toneMapped: false });
       const screen = new THREE.Mesh(new THREE.PlaneGeometry(88, 154), screenMat);
       screen.position.z = 6.05;
+      let defaultTex = null, userTex = null, userVideo = null, userUrl = null;
+      const showTexture = (tex) => {
+        screenMat.map = tex;
+        screenMat.color.set(0xffffff);
+        screenMat.needsUpdate = true;
+      };
+      const fitCover = (tex, w, h) => {
+        const a = w / h;
+        tex.repeat.set(1, 1);
+        tex.offset.set(0, 0);
+        if (a > SCREEN_ASPECT) {
+          tex.repeat.x = SCREEN_ASPECT / a;
+          tex.offset.x = (1 - tex.repeat.x) / 2;
+        } else {
+          tex.repeat.y = a / SCREEN_ASPECT;
+          tex.offset.y = (1 - tex.repeat.y) / 2;
+        }
+      };
       if (this.dataset.screen) {
         new THREE.TextureLoader().setCrossOrigin('anonymous').load(this.dataset.screen, (tex) => {
           tex.colorSpace = THREE.SRGBColorSpace;
@@ -129,9 +149,8 @@ if (!customElements.get('frame-3d')) {
             tex.repeat.set(x1 - x0, y1 - y0);
             tex.offset.set(x0, 1 - y1);
           }
-          screenMat.map = tex;
-          screenMat.color.set(0xffffff);
-          screenMat.needsUpdate = true;
+          defaultTex = tex;
+          if (!userTex) showTexture(tex);
         });
       }
 
@@ -236,6 +255,80 @@ if (!customElements.get('frame-3d')) {
       };
       for (const b of viewButtons) b.addEventListener('click', onView);
 
+      // "Try it with your photo or video": everything stays on the device.
+      const tryInput = this.querySelector('[data-try-input]');
+      const trySound = this.querySelector('[data-try-sound]');
+      const tryReset = this.querySelector('[data-try-reset]');
+      const tryStatus = this.querySelector('[data-try-status]');
+      const say = (text) => { if (tryStatus && text) tryStatus.textContent = text; };
+      const clearUser = () => {
+        if (userVideo) { userVideo.pause(); userVideo.removeAttribute('src'); userVideo.load(); userVideo = null; }
+        if (userTex) { userTex.dispose(); userTex = null; }
+        if (userUrl) { URL.revokeObjectURL(userUrl); userUrl = null; }
+        if (trySound) trySound.hidden = true;
+      };
+      const useUserTexture = (tex, w, h) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        fitCover(tex, w, h);
+        userTex = tex;
+        showTexture(tex);
+        setTarget(viewQ(0));
+        for (const b of viewButtons) b.setAttribute('aria-pressed', String(b.dataset.view === 'front'));
+        if (tryReset) tryReset.hidden = false;
+      };
+      const onFile = () => {
+        const file = tryInput.files && tryInput.files[0];
+        if (!file) return;
+        clearUser();
+        userUrl = URL.createObjectURL(file);
+        if (file.type.startsWith('video/')) {
+          const v = document.createElement('video');
+          v.src = userUrl;
+          v.loop = true;
+          v.playsInline = true;
+          v.setAttribute('playsinline', '');
+          userVideo = v;
+          v.addEventListener('loadeddata', () => {
+            if (userVideo !== v) return;
+            useUserTexture(new THREE.VideoTexture(v), v.videoWidth || 9, v.videoHeight || 16);
+            say(tryStatus?.dataset.videoMsg);
+          }, { once: true });
+          v.play().catch(() => {
+            v.muted = true;
+            v.play().catch(() => {});
+            if (trySound) trySound.hidden = false;
+          });
+        } else if (file.type.startsWith('image/')) {
+          const img = new Image();
+          img.onload = () => {
+            const tex = new THREE.Texture(img);
+            tex.needsUpdate = true;
+            useUserTexture(tex, img.naturalWidth, img.naturalHeight);
+            say(tryStatus?.dataset.photoMsg);
+          };
+          img.onerror = () => say(tryStatus?.dataset.errorMsg);
+          img.src = userUrl;
+        } else {
+          say(tryStatus?.dataset.errorMsg);
+        }
+        tryInput.value = '';
+      };
+      const onSound = () => {
+        if (!userVideo) return;
+        userVideo.muted = false;
+        userVideo.play().catch(() => {});
+        trySound.hidden = true;
+      };
+      const onReset = () => {
+        clearUser();
+        if (defaultTex) showTexture(defaultTex);
+        tryReset.hidden = true;
+        say(tryStatus?.dataset.defaultMsg);
+      };
+      tryInput?.addEventListener('change', onFile);
+      trySound?.addEventListener('click', onSound);
+      tryReset?.addEventListener('click', onReset);
+
       const resize = () => {
         const w = stage.clientWidth, h = stage.clientHeight;
         if (!w || !h) return;
@@ -276,6 +369,12 @@ if (!customElements.get('frame-3d')) {
         () => window.removeEventListener('pointermove', onMove),
         () => window.removeEventListener('pointerup', onUp),
         () => { for (const b of viewButtons) b.removeEventListener('click', onView); },
+        () => {
+          clearUser();
+          tryInput?.removeEventListener('change', onFile);
+          trySound?.removeEventListener('click', onSound);
+          tryReset?.removeEventListener('click', onReset);
+        },
         () => { renderer.dispose(); pmrem.dispose(); renderer.domElement.remove(); this.classList.remove('is-ready'); }
       );
     }

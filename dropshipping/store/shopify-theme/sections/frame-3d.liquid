@@ -61,6 +61,30 @@
         <button type="button" data-view="side" aria-pressed="false">Side</button>
         <button type="button" data-view="back" aria-pressed="false">Back</button>
       </div>
+      {%- if section.settings.show_try -%}
+        <div class="frame-3d__try">
+          <div class="frame-3d__try-actions">
+            <label class="frame-3d__try-btn">
+              <input class="frame-3d__try-input" type="file" accept="image/*,video/*" data-try-input>
+              <span aria-hidden="true">📷</span> {{ section.settings.try_label | escape }}
+            </label>
+            <button type="button" class="frame-3d__try-secondary" data-try-sound hidden>🔊 Tap for sound</button>
+            <button type="button" class="frame-3d__try-secondary" data-try-reset hidden>Reset</button>
+          </div>
+          <p
+            class="frame-3d__try-note"
+            data-try-status
+            aria-live="polite"
+            data-photo-msg="That's your photo inside the frame. Imagine it on her nightstand."
+            data-video-msg="Your video is playing inside the frame, with sound on the real one."
+            data-error-msg="That file didn't work. Try a JPG, PNG or MP4."
+            data-default-msg="{{ section.settings.try_note | escape }}"
+          >{{ section.settings.try_note | escape }}</p>
+          {%- if p != blank and section.settings.try_cta != blank -%}
+            <a class="button" href="{{ p.url }}">{{ section.settings.try_cta | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </frame-3d>
   </div>
 </div>
@@ -77,6 +101,10 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Crystal-clear acrylic, a bright 7\" screen, chrome standoffs, and real buttons on the back. Drag to turn it around.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the video frame" },
     { "type": "text", "id": "hint", "label": "Hint", "default": "Drag to rotate · Use Front / Side / Back to jump" },
+    { "type": "checkbox", "id": "show_try", "label": "Show \"Try it with your photo\"", "default": true },
+    { "type": "text", "id": "try_label", "label": "Try button label", "default": "Try it with your photo or video" },
+    { "type": "text", "id": "try_note", "label": "Try note", "default": "Your file stays on your device. Nothing is uploaded." },
+    { "type": "text", "id": "try_cta", "label": "Try call to action", "default": "I want this one" },
     { "type": "text", "id": "aria_label", "label": "Accessible label", "default": "Interactive 3D view of the acrylic video frame. Use the arrow keys to rotate." },
     { "type": "image_picker", "id": "screen_image", "label": "Screen image (optional, shown full on the screen)" },
     { "type": "text", "id": "crop", "label": "Screen crop of the product image (x0,y0,x1,y1)", "default": "0.281,0.182,0.723,0.755" },
