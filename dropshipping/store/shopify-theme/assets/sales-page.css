@@ -178,3 +178,40 @@
   .sp-faq__item summary::after { transition: none; }
   .sp-button:active { transform: none; }
 }
+
+/* SP Demo video */
+.sp-video__grid { display: grid; gap: clamp(24px, 5vw, 64px); align-items: center; }
+@media (min-width: 750px) { .sp-video__grid { grid-template-columns: 1fr minmax(280px, 400px); } }
+.sp-video__eyebrow { margin: 0 0 10px; font-size: 0.8em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #b3261e; }
+.sp-video__body { margin: 14px 0 22px; opacity: 0.8; }
+.sp-video__media { position: relative; margin: 0; justify-self: center; width: min(100%, 400px); }
+.sp-video__player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 28px;
+  background: #1d1b22;
+  box-shadow: 0 24px 60px rgb(29 27 34 / 0.18);
+}
+.sp-video__sound {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(8px);
+  color: #1d1b22;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sp-video__sound:active { transform: translateX(-50%) scale(0.96); }
+.sp-video__sound[aria-pressed="true"] { background: #1d1b22; color: #fff; }
+.sp-video__caption { margin-top: 10px; text-align: center; font-size: 0.8em; opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .sp-video__sound { transition: none; } }

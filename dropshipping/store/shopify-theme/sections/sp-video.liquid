@@ -1,0 +1,74 @@
+{% comment %}
+  Section contract.
+  Demo video: a large vertical video that autoplays muted and loops, with a
+  sound toggle, next to a short heading and text. Video comes from a URL
+  (an MP4 in Content > Files).
+{% endcomment %}
+{{ 'sales-page.css' | asset_url | stylesheet_tag }}
+<div class="sp sp-video" style="{% if section.settings.background != blank %}--sp-bg: {{ section.settings.background }};{% endif %}">
+  <div class="sp__inner sp-video__grid">
+    <div class="sp-video__text">
+      {%- if section.settings.eyebrow != blank -%}<p class="sp-video__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="sp__heading h2">{{ section.settings.heading | escape }}</h2>
+      <div class="sp-video__body">{{ section.settings.text }}</div>
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    <figure class="sp-video__media">
+      {%- if section.settings.video_url != blank -%}
+        <video
+          class="sp-video__player"
+          src="{{ section.settings.video_url | escape }}"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          data-sp-video
+        ></video>
+        <button type="button" class="sp-video__sound" data-sp-video-sound aria-pressed="false">
+          <span data-off>🔈 Tap for sound</span><span data-on hidden>🔊 Sound on</span>
+        </button>
+      {%- endif -%}
+      {%- if section.settings.caption != blank -%}
+        <figcaption class="sp-video__caption">{{ section.settings.caption | escape }}</figcaption>
+      {%- endif -%}
+    </figure>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const v = root.querySelector('[data-sp-video]');
+    const btn = root.querySelector('[data-sp-video-sound]');
+    if (!v || !btn) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    btn.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+      btn.setAttribute('aria-pressed', String(!v.muted));
+      btn.querySelector('[data-off]').hidden = !v.muted;
+      btn.querySelector('[data-on]').hidden = v.muted;
+    });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!v.controls) v.play().catch(() => {}); } else v.pause();
+    }).observe(v);
+  })();
+</script>
+{% schema %}
+{
+  "name": "SP Demo video",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "See it in action" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch it come to life." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Load your photos and videos with the USB-C cable, press play, and they loop with real sound.</p>" },
+    { "type": "text", "id": "video_url", "label": "Video URL (MP4 from Content > Files)" },
+    { "type": "text", "id": "caption", "label": "Caption under the video" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "background", "label": "Background" }
+  ],
+  "presets": [{ "name": "SP Demo video" }]
+}
+{% endschema %}
